@@ -1336,15 +1336,16 @@ main { position: relative; z-index: 2; }
 @media (orientation: portrait), (max-width: 480px) {
   .hero {
     grid-template-columns: 1fr;
+    padding-top: 140px;
     text-align: center;
     justify-items: center;
-    gap: clamp(18px, 4vh, 40px);
+    gap: clamp(26px, 4vh, 40px);
   }
-  .hero-role { margin-inline: auto; }
+  .hero h1 { font-size: clamp(46px, 7.5vw, 92px); }
+  .hero-role { margin-inline: auto; font-size: clamp(17px, 2vw, 21px); }
   .hero-actions, .hero-socials { justify-content: center; }
-  .hero-visual { order: -1; width: min(100%, 560px); }
-  .hero-visual { min-height: clamp(210px, 34vh, 360px); }
-  .avatar-wrap { width: min(340px, 52vw, 40vh); }
+  .hero-visual { order: -1; width: min(100%, 560px); min-height: 380px; }
+  .avatar-wrap { width: min(340px, 72vw); }
   .about-grid { grid-template-columns: 1fr; }
   .about-photos { min-height: clamp(300px, 42vh, 460px); max-width: 560px; margin-inline: auto; width: 100%; }
   .product-grid { grid-template-columns: 1fr; }
@@ -1380,16 +1381,6 @@ main { position: relative; z-index: 2; }
    anything the reader came for. This is what gets the headline and both
    buttons above the fold on a 320px-tall viewport. */
 
-/* Upright but very short (400x460, a split-screen pane): stack, but with
-   a thumbnail avatar so the copy is not pushed off the screen. */
-@media (orientation: portrait) and (max-height: 560px) {
-  .avatar-wrap { width: min(150px, 44vw, 30vh); }
-  .hero { padding-top: 88px; }
-  .hero h1 { font-size: clamp(26px, 8vw, 38px); }
-  .hero-role { margin-bottom: 14px; }
-  .hero-actions { margin-bottom: 14px; }
-}
-
 /* ── Nav: the links need room, and they need it in landscape ─
    The breakpoint is content- driven, not device-driven: the five links
    plus the logo plus the CTA need roughly 760px before they start to
@@ -1419,7 +1410,7 @@ main { position: relative; z-index: 2; }
    Any viewport under 620px tall: landscape phones, short laptop
    windows, a browser with the devtools docked. The hero stops
    reserving a full screen and every block tightens. */
-@media (max-height: 620px) {
+@media (orientation: landscape) and (max-height: 620px) {
   .hero { min-height: auto; padding-top: clamp(84px, 16vh, 108px); padding-bottom: clamp(28px, 5vh, 48px); }
   .hero h1 { font-size: clamp(26px, 4.6vw + .4rem, 46px); margin-bottom: 12px; }
   .hero-visual { min-height: 0; }
@@ -1442,18 +1433,13 @@ main { position: relative; z-index: 2; }
 /* Very short - a small phone sideways (568x320). The avatar becomes a
    thumbnail and the chips stop orbiting (they would cover it) and sit
    as a row underneath instead. All four keep their labels. */
-@media (max-height: 460px) {
+@media (orientation: landscape) and (max-height: 460px) {
   .avatar-wrap { width: min(150px, 22vw, 40vh); }
   .avatar-badge { font-size: 9px; padding: 4px 10px; }
   .eyebrow { font-size: 10px; margin-bottom: 8px; }
   .hero h1 { margin-bottom: 10px; }
   .hero-role { margin-bottom: 12px; }
   .hero-actions { margin-bottom: 12px; }
-  @media (orientation: portrait) {
-    /* portrait but only 400px tall: stack the chips too */
-    .hero-visual { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .chip { position: static; animation: none; }
-  }
 }
 
 /* ── Grids that size themselves ─────────────────────────────
@@ -1499,6 +1485,27 @@ main { position: relative; z-index: 2; }
   /* Touch ergonomics: nothing interactive below 44px */
   .btn { padding: 13px 20px; font-size: 14px; min-height: 44px; }
   .back-to-top, .btn-ghost { min-height: 44px; }
+}
+
+/* ── Portrait / narrow-mobile hero: exact PR #25 proportions ─
+   Restores the bold PR #25 mobile hero (avatar size, floating chips,
+   headline scale, spacing and CTA/social strip) without altering the
+   header, footer, landscape layout, or any lower sections. */
+@media (orientation: portrait) and (max-width: 640px), (max-width: 480px) {
+  .hero { padding: 110px clamp(18px, 5vw, 24px) 56px; gap: 26px; min-height: 100svh; }
+  .hero-visual { min-height: 264px; }
+  .avatar-wrap { width: min(196px, 52vw); }
+  .hero h1 { font-size: clamp(38px, 12vw, 52px); margin-bottom: 18px; }
+  .hero-role { font-size: 16px; margin-bottom: 26px; }
+  .hero-actions { gap: 12px; margin-bottom: 26px; }
+  .hero-socials { gap: 10px; }
+  .hero-social-item { width: 42px; height: 42px; }
+  .chip { font-size: 10.5px; padding: 7px 12px; letter-spacing: .04em; }
+  .chip-1 { left: 0; top: 2%; }
+  .chip-2 { right: 0; top: 13%; }
+  .chip-3 { left: 0; bottom: 18%; }
+  .chip-4 { right: 0; bottom: 0; }
+  .scroll-hint { display: none; }
 }
 
 /* ── Hover only where hovering exists ───────────────────────
