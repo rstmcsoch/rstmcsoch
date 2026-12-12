@@ -181,7 +181,6 @@ a { color: inherit; text-decoration: none; }
 .logo-icon:focus-visible,
 .social-icon:focus-visible,
 .social-card:focus-visible,
-.hero-socials .hero-social-item:focus-visible,
 .thread-pull:focus-visible {
   outline: 2px solid var(--accent-text);
   outline-offset: 3px;
@@ -190,7 +189,6 @@ a { color: inherit; text-decoration: none; }
 .logo-icon:focus-visible,
 .social-icon:focus-visible,
 .social-card:focus-visible,
-.hero-socials .hero-social-item:focus-visible,
 .thread-pull:focus-visible { border-radius: 50%; }
 .social-card:focus-visible { border-radius: 26px; }
 
@@ -611,29 +609,30 @@ main { position: relative; z-index: 1; }
 
 .hero-socials { display: flex; gap: 12px; }
 
-/* Display-only, matching the Connect cards: no navigation, but the
-   hover affordance is fully intact and each icon takes its real brand
-   colour instead of the generic theme gradient — the gradient wash made
-   every network look identical, so the mark told you nothing. */
+/* Fully static. These are display-only marks, so there is deliberately
+   no hover, no active, no transform and no brand-colour fill — nothing
+   that reacts to the pointer at all. The only thing that changes them is
+   the theme: background, border and glyph all read from the same tokens
+   as the rest of the page, so they invert with dark/light and nothing
+   else.
+
+   The brand classes are still on each item, but they are inert hooks:
+   no :hover rules are attached to them any more. Leaving them costs
+   nothing and keeps the markup self-describing. */
 .hero-social-item {
   width: 46px; height: 46px; border-radius: 50%;
   display: grid; place-items: center;
   background: var(--surface); border: 1px solid var(--line);
   backdrop-filter: blur(10px);
   cursor: default;
-  transition: transform .35s var(--ease-spring), background .35s, border-color .35s;
+  /* only the theme transition — no interaction transitions remain */
+  transition: background .8s var(--ease-out), border-color .8s var(--ease-out);
+  pointer-events: none;   /* nothing can hover or focus them either */
 }
-.hero-social-item:hover { transform: translateY(-4px) scale(1.08); border-color: transparent; }
-.hero-socials svg { width: 19px; height: 19px; fill: var(--text); transition: fill .3s; }
-.hero-social-item:hover svg { fill: #fff; }
-
-/* real brand identities, same palette as the Connect cards */
-.hero-social-github:hover    { background: #24292f; }
-.hero-social-x:hover         { background: #0f1419; }
-.hero-social-instagram:hover { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
-.hero-social-youtube:hover   { background: #ff0000; }
-.hero-social-linkedin:hover  { background: #0a66c2; }
-.hero-social-whatsapp:hover  { background: #25d366; }
+.hero-socials svg {
+  width: 19px; height: 19px; fill: var(--text);
+  transition: fill .8s var(--ease-out);
+}
 
 /* hero visual — avatar + floating chips */
 .hero-visual { position: relative; display: grid; place-items: center; min-height: 420px; }
@@ -1045,6 +1044,5 @@ main { position: relative; z-index: 1; }
 .nav-links a:active { opacity: .6; }
 .social-icon:active,
 .logo-icon:active,
-.hero-social-item:active { transform: scale(.9); }
 .social-card:active { transform: scale(.985); }
 .thread-pull:active { cursor: grabbing; }
