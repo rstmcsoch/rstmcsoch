@@ -436,12 +436,18 @@ strong { font-weight: 600; }
      scale      -> scroll-driven compaction (0 -> 140px)
    Only transform/scale animate, so the compositor does the work. */
 .nav {
-  position: fixed; top: 16px; left: 50%;
-  /* transform, not `translate` - see .thread-bead. The nav is the worst
-     case: unsupported `translate` left it bunched to the right instead of
-     centred, on every phone. */
-  transform: translateX(-50%) translateY(-140%);
+  position: fixed; top: 16px;
+  /* Centred GEOMETRICALLY (left + right + auto margins), not with a
+     transform. The nav used to centre itself with translateX(-50%) while
+     the scroll compaction animated the separate `scale` property. Two
+     different transform channels, composited in an engine-defined order
+     about a transform-origin - so on some engines the shrink anchored to
+     the LEFT edge and the whole bar slid sideways once you scrolled. With
+     left/right/margin there is no centring transform to fight, and a
+     transform change can only ever affect the size, never the position. */
+  left: 0; right: 0; margin-inline: auto;
   width: min(1240px, calc(100vw - 32px));
+  transform: translateY(-140%);
   z-index: 65;
   display: flex; align-items: center; gap: 28px;
   padding: 12px 12px 12px 22px;
@@ -453,19 +459,19 @@ strong { font-weight: 600; }
   box-shadow: 0 18px 50px -22px rgba(0, 0, 0, .55), 0 2px 10px -4px rgba(0, 0, 0, .25);
   transform-origin: 50% 0;
   overflow: visible;
-  /* Both the centring and the entrance live in ONE transform. They used to
-     be split across `translate: -50%` (unsupported below Chrome 104 /
-     Safari 14.1, so it silently failed) and `transform: translateY(...)`
-     (supported, and it overwrote the other one anyway). On top of that,
-     `body.ready .nav` reset transform to translateY(0), wiping the
-     centring a second time. One property, one place, no collision. */
-  transform: translateX(-50%) translateY(-140%);
+  /* Only the entrance lives here now. Centring is geometric (left/right/
+     margin above), so there is no translateX to collide with `scale`.
+     Earlier this combined `translate: -50%` (unsupported below Chrome 104 /
+     Safari 14.1, dropped silently) with `transform: translateY(...)`, and
+     `body.ready .nav` then reset transform and wiped the centring a second
+     time. */
+  transform: translateY(-140%);
   scale: 1;
   transition: transform .5s var(--ease-out);
 }
-/* the entrance's resting state MUST keep the -50% centring, otherwise this
-   rule silently re-anchors the nav to left:50% with no offset */
-body.ready .nav { transform: translateX(-50%) translateY(0); }
+/* Resting state of the entrance. No translateX here any more - the nav is
+   centred by left/right/margin above, so this only lifts it into place. */
+body.ready .nav { transform: translateY(0); }
 
 /* Compaction runs on the scroll timeline — off the main thread, so it
    tracks the scrollbar exactly instead of chasing it with a timer. */
@@ -478,10 +484,15 @@ body.ready .nav { transform: translateX(-50%) translateY(0); }
     }
   }
 }
+/* Shrink in-place about the horizontal centre. transform-origin is set
+   explicitly to 50% 0 here (it is also on .nav) because this is the only
+   thing that decides WHICH edge the bar contracts toward - get it wrong and
+   the bar appears to slide sideways as it shrinks. */
 @keyframes nav-compact {
   from { scale: 1; }
   to   { scale: .85; }
 }
+.nav { transform-origin: 50% 0; }
 
 /* Fallback for browsers without scroll timelines: same visual result,
    transform-only transition so it stays cheap. */
@@ -502,7 +513,13 @@ body.ready .nav { transform: translateX(-50%) translateY(0); }
        no fill at all while scrolled. */
     background: var(--nav-bg-compact);
     box-shadow: 0 10px 28px -18px rgba(0, 0, 0, .5);
+    /* shrink about the centre, never an edge - see the note on .nav */
+    transform-origin: 50% 0;
     scale: .96;
+  }
+  /* the scroll-timeline path needs the same treatment on phones */
+  @supports (animation-timeline: scroll()) {
+    .nav { transform-origin: 50% 0; }
   }
 }
 
