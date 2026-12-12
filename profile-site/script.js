@@ -46,7 +46,7 @@
   if (thread && !reduced) {
     const line = thread.querySelector(".thread-line");
     const bead = thread.querySelector(".thread-bead");
-    const BASE_H = 66, MAX_PULL = 90, THRESHOLD = 30;
+    const BASE_H = 62, MAX_PULL = 88, THRESHOLD = 28;
     let dragging = false, startY = 0, pull = 0;
 
     const setPull = (dy) => {
@@ -233,16 +233,21 @@
   }
 
   /* ── Header compaction on scroll ───────────────────────
-     Any scroll past a small threshold compacts the floating pill
-     to 85%; returning to the very top expands it back to 100%. */
+     Modern browsers get a scroll-driven CSS animation (no JS on the
+     main thread at all). Only older engines fall back to this loop. */
   const nav = document.getElementById("nav");
-  if (nav) {
-    const COMPACT_AT = 24;   // px of scroll before compacting
-    const EXPAND_AT = 8;     // px from top before expanding again
+  const supportsScrollTimeline =
+    typeof CSS !== "undefined" &&
+    CSS.supports &&
+    CSS.supports("animation-timeline", "scroll()");
+
+  if (nav && !supportsScrollTimeline) {
+    nav.classList.add("anim-fallback");
+    const COMPACT_AT = 24, EXPAND_AT = 8;
     let compacted = false;
 
     const syncNav = () => {
-      const y = window.scrollY || document.documentElement.scrollTop;
+      const y = window.scrollY;
       if (!compacted && y > COMPACT_AT) {
         compacted = true;
         nav.classList.add("is-compact");
@@ -252,20 +257,20 @@
       }
     };
 
-    let navTicking = false;
-    const onScroll = () => {
-      if (navTicking) return;
-      navTicking = true;
-      requestAnimationFrame(() => {
-        syncNav();
-        navTicking = false;
-      });
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
+    let queued = false;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => { syncNav(); queued = false; });
+      },
+      { passive: true }
+    );
     syncNav();
   }
 
-  /* ── Footer year ──────────────────────────────────────── */
+  /* ── Footer year ──────────────────────────────────────── */  /* ── Footer year ──────────────────────────────────────── */
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 })();
