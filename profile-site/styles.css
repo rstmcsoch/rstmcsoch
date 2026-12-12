@@ -38,8 +38,7 @@
   --nav-bg: rgba(7, 6, 14, .55);
   --chip-bg: rgba(20, 16, 38, .72);
   --shadow: 0 30px 80px -20px rgba(0, 0, 0, .65);
-  --grain-opacity: .07;
-  --orb-opacity: .5;
+  --grain-opacity: .085;
   color-scheme: dark;
 }
 
@@ -58,8 +57,7 @@
   --nav-bg: rgba(255, 247, 236, .6);
   --chip-bg: rgba(255, 255, 255, .78);
   --shadow: 0 30px 70px -24px rgba(120, 70, 10, .28);
-  --grain-opacity: .05;
-  --orb-opacity: .38;
+  --grain-opacity: .06;
   color-scheme: light;
 }
 
@@ -82,8 +80,6 @@
 [data-theme="light"] .about-tags span { background: rgba(255, 255, 255, .9); }
 [data-theme="light"] .marquee-track span { color: var(--text-dim); }
 [data-theme="light"] .hero-ghost { opacity: .55; }
-[data-theme="light"] .orb { filter: blur(96px) saturate(1.15); }
-[data-theme="light"] .grain { mix-blend-mode: multiply; }
 [data-theme="light"] .photo-card figcaption {
   background: rgba(12, 10, 22, .82);
   box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .6);
@@ -113,60 +109,70 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; margin: 0; let
 p { margin: 0; }
 strong { font-weight: 600; }
 
-/* ── Atmosphere: aurora orbs + grain ────────────────────── */
-.aurora { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+/* ── Atmosphere ─────────────────────────────────────────────
+   The aurora used to be four 40-52vw elements, each carrying
+   filter: blur(90px), each with will-change: transform, each drifting
+   on its own keyframe track. A blur that large on an element that big
+   is re-rasterised by the GPU every time it moves — and they moved
+   constantly (drift animation + scroll parallax writing transform).
 
-.orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: var(--orb-opacity);
+   It is now a single fixed layer painted entirely with CSS gradients.
+   The softness is baked into the colour stops with transparent
+   falloffs, so there is no filter: no blur pass at all. Nothing on
+   this layer animates, so it is rasterised once and reused. */
+
+.aurora {
+  position: fixed; inset: 0; z-index: -2;
+  pointer-events: none;
+  /* warm top-left, violet right, blue bottom, amber highlight */
+  background:
+    radial-gradient(52vw 52vw at 8% -6%,
+      rgba(255, 122, 24, .58), rgba(255, 122, 24, .26) 42%, rgba(255, 122, 24, 0) 78%),
+    radial-gradient(46vw 46vw at 92% 26%,
+      rgba(139, 92, 246, .52), rgba(139, 92, 246, .22) 44%, rgba(139, 92, 246, 0) 80%),
+    radial-gradient(44vw 44vw at 34% 96%,
+      rgba(59, 130, 246, .48), rgba(59, 130, 246, .20) 46%, rgba(59, 130, 246, 0) 82%),
+    radial-gradient(34vw 34vw at 54% 58%,
+      rgba(255, 176, 32, .34), rgba(255, 176, 32, .13) 48%, rgba(255, 176, 32, 0) 84%),
+    /* a faint diagonal wash ties the blooms together */
+    linear-gradient(158deg,
+      rgba(255, 176, 32, .13) 0%,
+      rgba(139, 92, 246, .10) 46%,
+      rgba(59, 130, 246, .13) 100%);
+  background-repeat: no-repeat;
+  /* one composited layer, painted once */
+  transform: translateZ(0);
   transition: opacity .8s var(--ease-out);
-  will-change: transform;
 }
-.orb-orange {
-  width: 52vw; height: 52vw; min-width: 420px; min-height: 420px;
-  top: -18vw; left: -14vw;
-  background: radial-gradient(circle at 35% 35%, #ff9a3d, #ff7a18 55%, transparent 72%);
-  animation: drift-a 26s ease-in-out infinite alternate;
-}
-.orb-purple {
-  width: 46vw; height: 46vw; min-width: 380px; min-height: 380px;
-  top: 22vh; right: -16vw;
-  background: radial-gradient(circle at 40% 40%, #a78bfa, #8b5cf6 55%, transparent 72%);
-  animation: drift-b 32s ease-in-out infinite alternate;
-}
-.orb-blue {
-  width: 40vw; height: 40vw; min-width: 340px; min-height: 340px;
-  bottom: -14vw; left: 18vw;
-  background: radial-gradient(circle at 45% 45%, #60a5fa, #3b82f6 55%, transparent 72%);
-  animation: drift-c 28s ease-in-out infinite alternate;
-}
-.orb-amber {
-  width: 30vw; height: 30vw; min-width: 260px; min-height: 260px;
-  top: 55vh; left: 42vw;
-  background: radial-gradient(circle at 45% 45%, #ffd166, #ffb020 55%, transparent 72%);
-  animation: drift-a 36s ease-in-out infinite alternate-reverse;
-}
-@keyframes drift-a { from { translate: 0 0; } to { translate: 6vw 5vh; } }
-@keyframes drift-b { from { translate: 0 0; } to { translate: -5vw 7vh; } }
-@keyframes drift-c { from { translate: 0 0; } to { translate: 4vw -6vh; } }
 
-.grain {
-  position: fixed; inset: -10%; z-index: 60; pointer-events: none;
-  will-change: transform;
-  contain: strict;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: var(--grain-opacity);
-  mix-blend-mode: overlay;
-  animation: grain-shift 2.4s steps(3) infinite;
+[data-theme="light"] .aurora {
+  opacity: .72;
+  background:
+    radial-gradient(52vw 52vw at 8% -6%,
+      rgba(255, 138, 40, .34), rgba(255, 138, 40, .13) 36%, rgba(255, 138, 40, 0) 70%),
+    radial-gradient(46vw 46vw at 92% 26%,
+      rgba(139, 92, 246, .24), rgba(139, 92, 246, .09) 38%, rgba(139, 92, 246, 0) 72%),
+    radial-gradient(44vw 44vw at 34% 96%,
+      rgba(59, 130, 246, .24), rgba(59, 130, 246, .09) 40%, rgba(59, 130, 246, 0) 74%),
+    radial-gradient(34vw 34vw at 54% 58%,
+      rgba(255, 176, 32, .22), rgba(255, 176, 32, .08) 42%, rgba(255, 176, 32, 0) 76%),
+    linear-gradient(158deg,
+      rgba(255, 214, 170, .30) 0%,
+      rgba(238, 226, 255, .22) 46%,
+      rgba(222, 236, 255, .30) 100%);
 }
-@keyframes grain-shift {
-  0% { transform: translate(0, 0); }
-  25% { transform: translate(-2%, 1.5%); }
-  50% { transform: translate(1.5%, -2%); }
-  75% { transform: translate(-1%, -1%); }
-  100% { transform: translate(0, 0); }
+
+/* Grain: a tiled SVG noise texture. It used to sit above the content with
+   mix-blend-mode: overlay and a permanent will-change, which forced the
+   compositor to blend it against every scrolling thing below it. Now it
+   is a cheap overlay with no blend mode and no animation. */
+.grain {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  opacity: var(--grain-opacity);
+  contain: strict;
 }
 
 /* light sweep — radial burst from the lamp on theme change */
