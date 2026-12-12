@@ -181,7 +181,7 @@ a { color: inherit; text-decoration: none; }
 .logo-icon:focus-visible,
 .social-icon:focus-visible,
 .social-card:focus-visible,
-.hero-socials a:focus-visible,
+.hero-socials .hero-social-item:focus-visible,
 .thread-pull:focus-visible {
   outline: 2px solid var(--accent-text);
   outline-offset: 3px;
@@ -190,7 +190,7 @@ a { color: inherit; text-decoration: none; }
 .logo-icon:focus-visible,
 .social-icon:focus-visible,
 .social-card:focus-visible,
-.hero-socials a:focus-visible,
+.hero-socials .hero-social-item:focus-visible,
 .thread-pull:focus-visible { border-radius: 50%; }
 .social-card:focus-visible { border-radius: 26px; }
 
@@ -610,16 +610,30 @@ main { position: relative; z-index: 1; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 38px; }
 
 .hero-socials { display: flex; gap: 12px; }
-.hero-socials a {
+
+/* Display-only, matching the Connect cards: no navigation, but the
+   hover affordance is fully intact and each icon takes its real brand
+   colour instead of the generic theme gradient — the gradient wash made
+   every network look identical, so the mark told you nothing. */
+.hero-social-item {
   width: 46px; height: 46px; border-radius: 50%;
   display: grid; place-items: center;
   background: var(--surface); border: 1px solid var(--line);
   backdrop-filter: blur(10px);
+  cursor: default;
   transition: transform .35s var(--ease-spring), background .35s, border-color .35s;
 }
-.hero-socials a:hover { transform: translateY(-4px) scale(1.08); background: var(--grad); border-color: transparent; }
+.hero-social-item:hover { transform: translateY(-4px) scale(1.08); border-color: transparent; }
 .hero-socials svg { width: 19px; height: 19px; fill: var(--text); transition: fill .3s; }
-.hero-socials a:hover svg { fill: #fff; }
+.hero-social-item:hover svg { fill: #fff; }
+
+/* real brand identities, same palette as the Connect cards */
+.hero-social-github:hover    { background: #24292f; }
+.hero-social-x:hover         { background: #0f1419; }
+.hero-social-instagram:hover { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.hero-social-youtube:hover   { background: #ff0000; }
+.hero-social-linkedin:hover  { background: #0a66c2; }
+.hero-social-whatsapp:hover  { background: #25d366; }
 
 /* hero visual — avatar + floating chips */
 .hero-visual { position: relative; display: grid; place-items: center; min-height: 420px; }
@@ -937,13 +951,6 @@ main { position: relative; z-index: 1; }
   font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em;
   text-transform: uppercase; color: var(--text-faint); margin-top: 2px;
 }
-.hero-social-static {
-  width: 46px; height: 46px; border-radius: 50%;
-  display: grid; place-items: center;
-  background: var(--surface); border: 1px solid var(--line);
-  opacity: .55; cursor: default;
-}
-.hero-social-static svg { width: 19px; height: 19px; fill: var(--text); }
 .social-name { display: block; font-family: var(--font-display); font-weight: 600; font-size: 17px; }
 .social-handle { display: block; font-family: var(--font-mono); font-size: 12.5px; color: var(--text-faint); }
 
@@ -1038,6 +1045,6 @@ main { position: relative; z-index: 1; }
 .nav-links a:active { opacity: .6; }
 .social-icon:active,
 .logo-icon:active,
-.hero-socials a:active { transform: scale(.9); }
+.hero-social-item:active { transform: scale(.9); }
 .social-card:active { transform: scale(.985); }
 .thread-pull:active { cursor: grabbing; }
