@@ -25,7 +25,7 @@
 
 ## 👋 About Me
 
-Hey! I'm **Rustam Chaturvedi** — a developer from Pimpri, Maharashtra, India, and the **Founder & CEO of [DYPOL LABS](https://rstmc.vercel.app/#labs)**.
+Hey! I'm **Rustam Chaturvedi** — an enthusiast from Pune, Maharashtra, and the **Founder & CEO of [DYPOL LABS](https://rstmc.vercel.app/#labs)**.
 
 I build small, focused products that solve everyday problems — no ads, no trackers, just useful software. My curiosity lives at the intersection of the web, applications, AI agents and automation.
 
