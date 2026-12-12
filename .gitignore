@@ -1,0 +1,39 @@
+# ── Dependencies ────────────────────────────────────────────────
+# There are none right now: profile-site is plain HTML, CSS and JS with
+# self-hosted fonts and no build step. These are here so that adding one
+# later cannot accidentally commit 200MB of node_modules.
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ── Build output ────────────────────────────────────────────────
+dist/
+build/
+.next/
+out/
+.vercel/
+.turbo/
+
+# ── Editors and tooling ─────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Environment and secrets ─────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ── Local scratch ───────────────────────────────────────────────
+# Screenshots and probe scripts generated while checking a change. The
+# previous rounds left PNGs in the repo root by accident; this stops it.
+_*.png
+_*.jpg
+/tmp/
+*.log

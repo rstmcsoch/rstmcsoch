@@ -1,7 +1,7 @@
 <div align="center">
 
-  <img src="https://raw.githubusercontent.com/rstmcsoch/rstmcsoch/main/assets/profile-banner-dark-v2.svg#gh-dark-mode-only" width="100%" alt="Rustam Chaturvedi, Founder and CEO of DYPOL LABS" />
-  <img src="https://raw.githubusercontent.com/rstmcsoch/rstmcsoch/main/assets/profile-banner-light-v2.svg#gh-light-mode-only" width="100%" alt="Rustam Chaturvedi, Founder and CEO of DYPOL LABS" />
+  <img src="https://raw.githubusercontent.com/rstmcsoch/rstmcsoch/main/docs/profile-assets/profile-banner-dark-v2.svg#gh-dark-mode-only" width="100%" alt="Rustam Chaturvedi, Founder and CEO of DYPOL LABS" />
+  <img src="https://raw.githubusercontent.com/rstmcsoch/rstmcsoch/main/docs/profile-assets/profile-banner-light-v2.svg#gh-light-mode-only" width="100%" alt="Rustam Chaturvedi, Founder and CEO of DYPOL LABS" />
 
   <br/>
 
@@ -68,7 +68,7 @@ I'm using GitHub to document my learning and share projects as they develop. You
 <div align="center">
 
   <a href="https://github.com/rstmcsoch?tab=repositories">
-    <img src="https://raw.githubusercontent.com/rstmcsoch/rstmcsoch/main/assets/pill-projects.svg" alt="Open my public repositories" />
+    <img src="https://raw.githubusercontent.com/rstmcsoch/rstmcsoch/main/docs/profile-assets/pill-projects.svg" alt="Open my public repositories" />
   </a>
 
 </div>
@@ -109,7 +109,7 @@ One handle, every platform — **@rstmcsoch**. I'm happy to learn from other dev
 <div align="center">
 
   <a href="https://github.com/rstmcsoch">
-    <img src="https://raw.githubusercontent.com/rstmcsoch/rstmcsoch/main/assets/pill-profile.svg" alt="Follow my journey on GitHub" />
+    <img src="https://raw.githubusercontent.com/rstmcsoch/rstmcsoch/main/docs/profile-assets/pill-profile.svg" alt="Follow my journey on GitHub" />
   </a>
 
   <br/><br/>
