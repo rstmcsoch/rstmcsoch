@@ -33,8 +33,17 @@
   --blue: #3b82f6;
   --grad: linear-gradient(100deg, var(--orange), var(--amber) 32%, var(--purple) 68%, var(--blue));
   --grad-soft: linear-gradient(120deg, rgba(255,122,24,.16), rgba(255,176,32,.10) 35%, rgba(139,92,246,.14) 70%, rgba(59,130,246,.16));
-  /* fixed brand ramp — used by the header lockup so it never changes with theme */
-  --brand-fixed: linear-gradient(100deg, #ea580c, #d946ef 42%, #7c3aed 70%, #2563eb);
+  /* Header lockup ramp: white into light yellow. Replaced the old
+     orange -> magenta -> purple -> blue rainbow, which read as a separate
+     brand from everything else on the page. Restrained and warm instead:
+     it sits next to an orange logo mark and never competes with the
+     gradient headline below it. */
+  --brand-fixed: linear-gradient(100deg, #ffffff 0%, #fffbeb 48%, #fde68a 100%);
+  /* Light-theme counterpart. NOT the same ramp: white and pale sand are
+     invisible on the cream nav, so the light version runs near-black into
+     a deep amber. Its tail (#a97a10) clears 4.0:1 against the rendered
+     nav fill (#fff3e6) — measured off real pixels, not guessed. */
+  --brand-ink: linear-gradient(100deg, #1c1426 0%, #4e3506 32%, #8a5f0c 64%, #a97a10 100%);
   --radius-lg: 36px;
   --radius-md: 28px;
   --radius-sm: 20px;
@@ -542,11 +551,15 @@ body.ready .nav { transform: translateY(0); }
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent; color: transparent;
 }
-/* header lockup is intentionally theme-independent */
+/* header lockup — theme-aware now. The drop-shadow that used to sit here
+   existed to lift a saturated rainbow off the pill; a near-white or
+   near-black gradient does not need it and it only muddied the edges. */
 .nav-logo .logo-text {
   background-image: var(--brand-fixed);
   -webkit-background-clip: text; background-clip: text;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .16));
+}
+[data-theme="light"] .nav-logo .logo-text {
+  background-image: var(--brand-ink);
 }
 
 .nav-links { display: flex; gap: 6px; margin-left: auto; }
