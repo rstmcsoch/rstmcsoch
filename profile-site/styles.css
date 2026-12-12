@@ -343,7 +343,10 @@ strong { font-weight: 600; }
   border-radius: 99px;
   background: linear-gradient(to bottom, var(--text-faint), var(--text-dim));
   opacity: .55;
-  transition: height .5s var(--ease-spring), background .35s, opacity .3s;
+  /* height is intentionally NOT transitioned: it is driven directly by the
+     drag, and any transition on it makes the cord glide rather than follow
+     the pointer 1:1. Colour/opacity only. */
+  transition: background .35s, opacity .3s;
 }
 .thread-pull:hover .thread-line,
 .thread-pull.dragging .thread-line { opacity: .9; }
@@ -355,7 +358,10 @@ strong { font-weight: 600; }
   width: 16px; height: 16px; border-radius: 50%;
   background: var(--grad);
   box-shadow: 0 0 12px 2px rgba(255, 122, 24, .55);
-  transition: translate .5s var(--ease-spring), box-shadow .3s var(--ease-out), scale .3s var(--ease-out);
+  /* translate is drag-driven and untransitioned — a transition here would
+     make the bead lag behind the cord during the drag and drift apart
+     from it on release. Only the hover affordances animate. */
+  transition: box-shadow .3s var(--ease-out), scale .3s var(--ease-out);
 }
 .thread-pull:hover .thread-bead {
   scale: 1.15;
@@ -365,11 +371,13 @@ strong { font-weight: 600; }
   scale: 1.25;
   box-shadow: 0 0 28px 9px rgba(255, 122, 24, .8);
 }
-.thread-pull.spring .thread-line,
-.thread-pull.spring .thread-bead {
-  transition: height .45s var(--ease-spring), translate .45s var(--ease-spring),
-              scale .3s var(--ease-out), box-shadow .3s var(--ease-out);
-}
+/* NOTE: there is deliberately no .spring transition class any more.
+   It used to add `transition: height .45s` in the very same style recalc
+   that reset the cord back to BASE_H, so the browser had a "from" and a
+   "to" and animated between them — the cord visibly retracted over 450ms
+   after every pull, which read as a trail being dragged back into place.
+   A reset has to be instant to look like a snap, so the release path now
+   clears the inline style with no transition present. */
 
 [data-theme="light"] .thread-line {
   background: linear-gradient(to bottom, #b9a07c, #7c5a2e);
