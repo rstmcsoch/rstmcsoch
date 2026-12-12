@@ -5,8 +5,7 @@
   const body = document.body;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ── Theme (lamp) ─────────────────────────────────────── */
-  const lamp = document.getElementById("lampToggle");
+  /* ── Theme (pull-thread) ──────────────────────────────── */
   const sweep = document.getElementById("lightSweep");
   const meta = document.querySelector('meta[name="theme-color"]');
   const THEME_KEY = "rstmc-theme";
@@ -18,10 +17,12 @@
   function applyTheme(theme) {
     root.dataset.theme = theme;
     if (meta) meta.setAttribute("content", theme === "dark" ? "#07060e" : "#fff7ec");
-    if (lamp) {
+    // keep the thread's own label in sync with what the next pull will do
+    const threadBtn = document.getElementById("lampThread");
+    if (threadBtn) {
       const next = theme === "dark" ? "light" : "dark";
-      lamp.setAttribute("aria-label", `Pull the lamp thread to switch to ${next} mode`);
-      lamp.title = `Pull the thread — switch to ${next} mode`;
+      threadBtn.setAttribute("aria-label", `Drag the thread down to switch to ${next} mode`);
+      threadBtn.title = `Pull the thread — switch to ${next} mode`;
     }
   }
 
@@ -39,31 +40,35 @@
   }
 
   /* Real pull interaction — drag the thread down past the threshold
-     to switch theme. A plain click on the lamp does NOT switch. */
+     to switch theme. Clicking never switches. The hit area is the
+     whole .thread-pull box (92x118), far bigger than the visible cord. */
   const thread = document.getElementById("lampThread");
-  if (lamp && thread && !reduced) {
-    const line = thread.querySelector(".lamp-thread-line");
-    const bead = thread.querySelector(".lamp-bead");
-    const BASE_H = 52, MAX_PULL = 80, THRESHOLD = 36;
+  if (thread && !reduced) {
+    const line = thread.querySelector(".thread-line");
+    const bead = thread.querySelector(".thread-bead");
+    const BASE_H = 66, MAX_PULL = 90, THRESHOLD = 30;
     let dragging = false, startY = 0, pull = 0;
 
     const setPull = (dy) => {
       pull = Math.max(0, Math.min(MAX_PULL, dy));
       line.style.height = BASE_H + pull + "px";
-      bead.style.transform = `translateX(-50%) translateY(${pull}px)`;
+      bead.style.translate = `-50% ${pull}px`;
     };
 
     thread.addEventListener("pointerdown", (e) => {
       dragging = true;
       startY = e.clientY;
+      pull = 0;
       thread.classList.add("dragging");
       try { thread.setPointerCapture(e.pointerId); } catch { /* noop */ }
       e.preventDefault();
     });
+
     thread.addEventListener("pointermove", (e) => {
       if (!dragging) return;
       setPull(e.clientY - startY);
     });
+
     const release = () => {
       if (!dragging) return;
       const wasPull = pull;
@@ -71,27 +76,23 @@
       thread.classList.remove("dragging");
       thread.classList.add("spring");
       setPull(0);
-      setTimeout(() => thread.classList.remove("spring"), 520);
+      setTimeout(() => thread.classList.remove("spring"), 540);
       if (wasPull >= THRESHOLD) switchTheme();
     };
     thread.addEventListener("pointerup", release);
     thread.addEventListener("pointercancel", release);
+    thread.addEventListener("pointerleave", release);
 
-    lamp.addEventListener("click", (e) => {
-      if (e.detail === 0) {
-        // keyboard activation (Enter/Space): play the pull animation
-        lamp.classList.add("pulling");
-        setTimeout(switchTheme, 260);
-        setTimeout(() => lamp.classList.remove("pulling"), 800);
-      } else if (!thread.contains(e.target)) {
-        // clicked the lamp body: wiggle the thread as a hint
-        thread.classList.add("wiggle");
-        setTimeout(() => thread.classList.remove("wiggle"), 550);
+    // keyboard / assistive activation still works
+    thread.addEventListener("click", (e) => {
+      if (e.detail === 0) switchTheme();
+    });
+    thread.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        switchTheme();
       }
     });
-  } else if (lamp) {
-    // Reduced motion / no thread element: plain click toggles
-    lamp.addEventListener("click", switchTheme);
   }
 
   /* ── Preloader / opening animation ────────────────────── */
@@ -100,7 +101,7 @@
   const preText = document.getElementById("preloaderText");
 
   const steps = [
-    [0, "warming up the lamp…"],
+    [0, "warming the glow…"],
     [34, "pouring the gradient…"],
     [68, "hanging the photos…"],
     [100, "lights on. welcome."]
@@ -145,7 +146,8 @@
       const siblings = [...el.parentElement.children].filter((c) =>
         c.classList.contains("reveal")
       );
-      el.style.setProperty("--d", siblings.indexOf(el) * 0.09 + "s");
+      // tiny stagger — enough to feel intentional, short enough not to lag the scroll
+      el.style.setProperty("--d", siblings.indexOf(el) * 0.045 + "s");
     });
     const io = new IntersectionObserver(
       (entries) => {
@@ -156,7 +158,9 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      // fire slightly before the element reaches the viewport so it never
+      // looks like content is popping in after the fact
+      { threshold: 0, rootMargin: "0px 0px 80px 0px" }
     );
     items.forEach((el) => io.observe(el));
   }
@@ -195,16 +199,24 @@
       my += (ty - my) * 0.06;
       depthEls.forEach((el) => {
         const d = parseFloat(el.dataset.depth) || 0;
-        el.style.transform = `translate3d(${(mx * d).toFixed(1)}px, ${(my * d).toFixed(1)}px, 0)`;
+        const nx = (mx * d).toFixed(1), ny = (my * d).toFixed(1);
+        // skip the write when nothing moved — avoids needless style invalidation
+        if (el._lx === nx && el._ly === ny) return;
+        el._lx = nx; el._ly = ny;
+        el.style.transform = `translate3d(${nx}px, ${ny}px, 0)`;
       });
 
-      // scroll parallax
+      // scroll parallax — only for elements near the viewport
       const vh = window.innerHeight;
       const sy = window.scrollY;
       pxEls.forEach((el) => {
         const center = el._baseCenter - sy;
-        const off = (center - vh / 2) * (parseFloat(el.dataset.parallax) || 0);
-        el.style.transform = `translate3d(0, ${off.toFixed(1)}px, 0)`;
+        if (center < -vh || center > vh * 2) return;   // offscreen: skip
+        const val = (center - vh / 2) * (parseFloat(el.dataset.parallax) || 0);
+        const off = val.toFixed(1);
+        if (el._ly2 === off) return;
+        el._ly2 = off;
+        el.style.transform = `translate3d(0, ${off}px, 0)`;
       });
 
       ticking = false;
