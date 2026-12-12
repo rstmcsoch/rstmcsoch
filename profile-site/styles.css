@@ -65,6 +65,8 @@
   --accent-text: #ffa25e;
   --ghost-stroke: rgba(255, 255, 255, .12);
   --nav-bg: rgba(7, 6, 14, .55);
+  /* slightly denser when compacted so it still reads over content */
+  --nav-bg-compact: rgba(7, 6, 14, .72);
   --chip-bg: rgba(20, 16, 38, .72);
   --shadow: 0 30px 80px -20px rgba(0, 0, 0, .65);
   --grain-opacity: .085;
@@ -86,6 +88,7 @@
   --ghost-stroke: rgba(28, 20, 38, .17);
   --grad: linear-gradient(100deg, #c2410c, #d97706 32%, #6d28d9 68%, #1d4ed8);
   --nav-bg: rgba(255, 247, 236, .6);
+  --nav-bg-compact: rgba(255, 247, 236, .82);
   --chip-bg: rgba(255, 255, 255, .78);
   --shadow: 0 30px 70px -24px rgba(120, 70, 10, .28);
   --grain-opacity: .06;
@@ -390,7 +393,10 @@ strong { font-weight: 600; }
 /* the bead — this is where all the glow lives */
 .thread-bead {
   position: absolute; left: 50%; top: 56px;
-  translate: -50% 0;
+  /* transform, not the `translate` longhand: that property is Chrome 104+
+     / Safari 14.1+, and when it is unsupported it fails SILENTLY - the
+     element just stays off-centre. transform is universal. */
+  transform: translateX(-50%);
   width: 16px; height: 16px; border-radius: 50%;
   background: var(--grad);
   box-shadow: 0 0 12px 2px rgba(255, 122, 24, .55);
@@ -431,7 +437,10 @@ strong { font-weight: 600; }
    Only transform/scale animate, so the compositor does the work. */
 .nav {
   position: fixed; top: 16px; left: 50%;
-  translate: -50% 0;
+  /* transform, not `translate` - see .thread-bead. The nav is the worst
+     case: unsupported `translate` left it bunched to the right instead of
+     centred, on every phone. */
+  transform: translateX(-50%) translateY(-140%);
   width: min(1240px, calc(100vw - 32px));
   z-index: 65;
   display: flex; align-items: center; gap: 28px;
@@ -444,11 +453,19 @@ strong { font-weight: 600; }
   box-shadow: 0 18px 50px -22px rgba(0, 0, 0, .55), 0 2px 10px -4px rgba(0, 0, 0, .25);
   transform-origin: 50% 0;
   overflow: visible;
-  transform: translateY(-140%);
+  /* Both the centring and the entrance live in ONE transform. They used to
+     be split across `translate: -50%` (unsupported below Chrome 104 /
+     Safari 14.1, so it silently failed) and `transform: translateY(...)`
+     (supported, and it overwrote the other one anyway). On top of that,
+     `body.ready .nav` reset transform to translateY(0), wiping the
+     centring a second time. One property, one place, no collision. */
+  transform: translateX(-50%) translateY(-140%);
   scale: 1;
   transition: transform .5s var(--ease-out);
 }
-body.ready .nav { transform: translateY(0); }
+/* the entrance's resting state MUST keep the -50% centring, otherwise this
+   rule silently re-anchors the nav to left:50% with no offset */
+body.ready .nav { transform: translateX(-50%) translateY(0); }
 
 /* Compaction runs on the scroll timeline — off the main thread, so it
    tracks the scrollbar exactly instead of chasing it with a timer. */
@@ -470,6 +487,24 @@ body.ready .nav { transform: translateY(0); }
    transform-only transition so it stays cheap. */
 .nav.anim-fallback.is-compact { scale: .85; }
 .nav.anim-fallback { transition: transform .5s var(--ease-out), scale .38s var(--ease-out); }
+
+/* On a phone the bar is 94% of the width, so a 0.85 scale shrank it only a
+   little and it still covered a third of the screen while scrolled. Drop
+   the padding and let it go translucent instead - same elements, much less
+   obstruction. Applies to the scroll-timeline path and the fallback alike,
+   keyed off the .is-compact class (the timeline sets the same class via
+   its animation on supporting engines). */
+@media (max-width: 640px) {
+  .nav.anim-fallback.is-compact {
+    padding-top: 6px; padding-bottom: 6px;
+    /* plain rgba, not color-mix: color-mix is Chrome 111+ and silently
+       resolved to transparent on older engines, which left the bar with
+       no fill at all while scrolled. */
+    background: var(--nav-bg-compact);
+    box-shadow: 0 10px 28px -18px rgba(0, 0, 0, .5);
+    scale: .96;
+  }
+}
 
 /* Brand marks — every icon lives in a circular frame */
 .nav-logo { display: inline-flex; align-items: center; gap: 10px; }
@@ -600,17 +635,21 @@ main { position: relative; z-index: 2; }
    and elements visibly fade back out. That is the exact behaviour
    this section is meant to avoid. IntersectionObserver + unobserve
    is the right primitive for a one-shot reveal. */
-.reveal { opacity: 1; translate: none; }
+.reveal { opacity: 1; transform: none; }
 
 .js-reveal {
   opacity: 0;
-  translate: 0 22px;
-  transition: opacity .45s var(--ease-out), translate .45s var(--ease-out);
+  /* transform, not the `translate` longhand. `translate` is Chrome 104+ /
+     Safari 14.1+, and unsupported browsers ignore it silently - which
+     meant the reveal was a bare opacity fade there, with no movement at
+     all. transform is universal, and it is still compositor-friendly. */
+  transform: translateY(22px);
+  transition: opacity .45s var(--ease-out), transform .45s var(--ease-out);
   transition-delay: var(--d, 0s);
 }
 .js-reveal.in {
   opacity: 1;
-  translate: 0 0;
+  transform: translateY(0);
   /* released once shown so the layer is not kept alive */
   transition-delay: 0s;
 }
@@ -623,12 +662,24 @@ main { position: relative; z-index: 2; }
   align-items: center; gap: clamp(30px, 5vw, 70px);
   max-width: 1180px; margin: 0 auto;
   padding: 168px clamp(20px, 4vw, 48px) 90px;
+  /* contain: paint clips the oversized .hero-ghost watermark to this box.
+     Without it that nowrap word is 450px wide at a 375px viewport, which
+     made <main> 638px wide - and the browser then zoomed the ENTIRE page
+     out to ~59% so it fit the phone. That zoom-out is why the site looked
+     like the desktop version shrunk on mobile: real font-size 46px
+     rendered at 27px, and every clamp() resolved to its desktop value.
+     Clipping here is invisible (the ghost is meant to bleed to the edge)
+     and keeps the layout at a true 100vw. */
+  contain: paint;
 }
 .hero-ghost {
   position: absolute; top: 8%; left: 50%;
-  translate: -50% 0;
+  transform: translateX(-50%);
   font-family: var(--font-display); font-weight: 700;
-  font-size: clamp(120px, 24vw, 340px); line-height: 1;
+  /* floor lowered from 120px: on a 375px phone 24vw is only 90px, but the
+     old 120px floor overrode it and produced a 450px-wide word, which is
+     what forced the whole page wider than the viewport. */
+  font-size: clamp(72px, 24vw, 340px); line-height: 1;
   letter-spacing: -.03em; white-space: nowrap;
   color: transparent;
   -webkit-text-stroke: 1.5px var(--ghost-stroke);
@@ -1124,6 +1175,63 @@ main { position: relative; z-index: 2; }
   .product-grid { grid-template-columns: 1fr; }
   .skill-grid { grid-template-columns: 1fr; }
   .social-grid { grid-template-columns: 1fr; }
+
+  /* ── Phone spacing scale ────────────────────────────────
+     Every clamp() below evaluates to its DESKTOP max at 375px unless it
+     has a mobile floor, and that is where the "big gaps" came from:
+     .section alone was burning 90px of empty vertical space top and
+     bottom. These are the same design at a phone-appropriate density -
+     no element is removed, only the air around it. */
+
+  /* 90-150px vertical padding -> 52px on a phone */
+  .section { padding: 52px clamp(18px, 5vw, 24px); }
+  .section-head { margin-bottom: 26px; gap: 14px; }
+  .section-head h2 { font-size: clamp(30px, 8.5vw, 40px); }
+  .section-index { font-size: 11px; padding-top: 6px; }
+
+  /* Hero: reclaim the nav's dead space and stop the avatar dominating */
+  .hero { padding: 110px clamp(18px, 5vw, 24px) 56px; gap: 26px; }
+  .hero-visual { min-height: 264px; }
+  .avatar-wrap { width: min(196px, 52vw); }
+  .hero h1 { font-size: clamp(38px, 12vw, 52px); margin-bottom: 18px; }
+  .hero-role { font-size: 16px; margin-bottom: 26px; }
+  .hero-actions { gap: 12px; margin-bottom: 26px; }
+  .hero-socials { gap: 10px; }
+  .hero-social-item { width: 42px; height: 42px; }
+
+  /* Chips: keep all four, shrink them and pull them back inside the
+     viewport. They used to hang off both edges. */
+  .chip { font-size: 10.5px; padding: 7px 12px; letter-spacing: .04em; }
+  .chip-1 { left: 0; top: 2%; }
+  .chip-2 { right: 0; top: 13%; }
+  .chip-3 { left: 0; bottom: 18%; }
+  .chip-4 { right: 0; bottom: 0; }
+
+  /* Cards: 40px of padding around a 335px card is 24% of the width */
+  .labs-card { padding: 30px 20px; }
+  .product-card { padding: 26px 22px; }
+  .footer-inner { padding: 34px 20px; }
+  .skill-card { padding: 24px 20px; }
+  .social-card { padding: 18px 20px; gap: 16px; }
+  .labs-copy { font-size: 15px; line-height: 1.62; }
+  .labs-logo { flex-direction: column; gap: 12px; }
+  .logo-icon-xl { width: 68px; height: 68px; }
+  .labs-stats { gap: 22px; }
+
+  /* About photos: 420px of min-height on a phone was a big empty well */
+  .about-photos { min-height: 300px; }
+
+  /* Product features / chips wrap tighter */
+  .product-features { gap: 8px; }
+  .product-features li { font-size: 11.5px; padding: 6px 11px; }
+
+  /* Marquee: same band, less height */
+  .marquee { padding: 12px 0; }
+  .marquee-track span { font-size: 14px; }
+
+  /* Nav: logo + thread only. The GitHub CTA was pushing the logo off the
+     left edge at 375px, and the thread bead already has the right-hand
+     corner to itself. */
   .nav {
     top: 10px; gap: 10px; padding: 9px 12px 9px 14px;
     width: min(420px, calc(100vw - 20px));
@@ -1132,17 +1240,36 @@ main { position: relative; z-index: 2; }
   .nav-logo { gap: 8px; }
   .nav-logo .logo-icon { width: 32px; height: 32px; }
   .nav-logo .logo-text { font-size: 18px; }
-  .nav-cta { margin-left: auto; padding: 9px 14px; font-size: 12.5px; }
-  .nav-cta svg { width: 13px; height: 13px; }
-  .thread-pull { right: 34px; width: 64px; height: 100px; }
+  /* The CTA stays - it just drops its label and becomes a round GitHub
+     button, so the logo, the CTA and the thread all still fit. Hiding it
+     outright left a wide empty pill and removed something the site is
+     supposed to keep on every viewport. */
+  /* 44px, not 38: this is the one nav control that is actually a link, so
+     it has to stay at the minimum comfortable tap size. */
+  .nav-cta { padding: 0; width: 44px; height: 44px; border-radius: 50%;
+             justify-content: center; gap: 0; margin-left: auto; }
+  .nav-cta-label {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .nav-cta svg { width: 17px; height: 17px; }
+  .nav { gap: 12px; }
+  /* Thread sits to the RIGHT of the CTA and below the bar, so the two
+     hit areas no longer overlap. The bar is 355px wide starting at x=10,
+     so right:-14px + 60px puts the cord clear of the CTA's 44px circle. */
+  .thread-pull { right: 2px; width: 60px; height: 100px; }
   .thread-line { height: 56px; }
   .thread-bead { top: 50px; }
-  .labs-logo { flex-direction: column; gap: 12px; }
-  .logo-icon-xl { width: 68px; height: 68px; }
-  .chip-1 { left: 0; } .chip-2 { right: 0; } .chip-3 { left: 0; } .chip-4 { right: 0; }
-  .footer-bottom { justify-content: center; text-align: center; }
+
+  .footer-bottom { justify-content: center; text-align: center; gap: 8px; }
   .scroll-hint { display: none; }
+
+  /* Touch ergonomics: nothing interactive below 44px */
+  .btn { padding: 13px 20px; font-size: 14px; }
+  .social-card .social-icon, .social-icon { flex: 0 0 auto; }
+  .back-to-top, .btn-ghost { min-height: 44px; }
 }
+
 
 /* ── Reduced motion ─────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
