@@ -571,33 +571,6 @@
   <!-- ══════════ FOOTER ══════════ -->
   <footer class="footer">
     <div class="footer-inner reveal">
-      <!-- The rotating geometric flower, lifted from the profile-banner
-           SVG in docs/profile-assets/ where it turns behind the banner.
-           It is a separate absolutely-positioned layer rather than a
-           background image because it has to keep turning: an <img> can
-           be animated with a transform, a CSS background cannot.
-
-           aria-hidden: it is decoration. The identical mark is already
-           described by the banner alt text on the GitHub profile, and it
-           carries no information the footer text does not. -->
-      <div class="footer-mandala" aria-hidden="true"></div>
-      <!-- The orbit. A hand-crafted open arc that circles the flower just
-           outside its petals, so the mark reads as something moving on a
-           path rather than a flat stamp. Drawn as one continuous Catmull-Rom
-           curve through 26 points with a small deliberate ripple in the
-           radius - a true circle would look machined.
-
-           Inline rather than a separate file because it is 1.3KB, it takes
-           currentColor from the theme, and it needs to sit in the SAME
-           coordinate space as the flower to orbit it correctly.
-
-           It turns the opposite way to the flower, at half the speed: two
-           independent rotations read as orbital motion, one shared
-           rotation would just look like the whole thing wobbling. -->
-      <div class="footer-orbit" aria-hidden="true"><svg viewBox="-170 -170 340 340" fill="none">
-        <path d="M-132.71,119.49C-135.34,116.61 -143.69,108.35 -148.47,102.19C-153.26,96.03 -157.69,89.41 -161.44,82.53C-165.19,75.66 -168.44,68.35 -171.00,60.94C-173.57,53.53 -175.50,45.79 -176.83,38.08C-178.16,30.37 -178.82,22.47 -178.97,14.69C-179.12,6.91 -178.63,-0.93 -177.74,-8.60C-176.85,-16.27 -175.41,-23.89 -173.62,-31.34C-171.84,-38.78 -169.60,-46.12 -167.01,-53.28C-164.43,-60.43 -161.46,-67.46 -158.12,-74.25C-154.78,-81.05 -151.07,-87.70 -146.97,-94.05C-142.86,-100.39 -138.37,-106.56 -133.49,-112.31C-128.61,-118.07 -123.31,-123.58 -117.68,-128.60C-112.06,-133.62 -106.01,-138.29 -99.74,-142.45C-93.47,-146.61 -86.83,-150.32 -80.07,-153.55C-73.30,-156.79 -66.25,-159.53 -59.16,-161.86C-52.07,-164.20 -44.79,-166.05 -37.50,-167.55C-30.21,-169.06 -22.82,-170.14 -15.41,-170.89C-8.01,-171.64 -0.54,-172.04 6.93,-172.07C14.41,-172.10 21.95,-171.82 29.46,-171.08C36.97,-170.34 44.54,-169.26 51.99,-167.64C59.45,-166.02 66.94,-163.98 74.19,-161.35C81.43,-158.72 88.64,-155.57 95.46,-151.85C102.27,-148.14 108.93,-143.83 115.09,-139.04C121.25,-134.25 127.10,-128.87 132.40,-123.14C137.71,-117.40 142.58,-111.13 146.93,-104.66C151.28,-98.18 156.56,-87.67 158.48,-84.27" stroke="currentColor" stroke-width="2.6"
-              stroke-linecap="round" stroke-linejoin="round"/>
-      </svg></div>
       <div class="footer-logo">
         <img class="logo-icon logo-icon-lg" src="./assets/icon-rstmc.webp" alt="" width="48" height="48" loading="lazy">
         <span class="logo-text">RSTMC</span>
