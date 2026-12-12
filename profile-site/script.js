@@ -115,7 +115,7 @@
   }
 
   if (preloader && !reduced) {
-    const DURATION = 1150;
+    const DURATION = 820;
     const start = performance.now();
     let lastStep = -1;
     (function tick(now) {
@@ -129,7 +129,7 @@
         }
       });
       if (p < 1) requestAnimationFrame(tick);
-      else setTimeout(finishIntro, 220);
+      else setTimeout(finishIntro, 90);
     })(start);
   } else {
     finishIntro();
@@ -137,32 +137,49 @@
 
   /* ── Scroll reveals (staggered) ───────────────────────── */
   function initReveals() {
-    const items = document.querySelectorAll(".reveal");
-    if (!("IntersectionObserver" in window)) {
-      items.forEach((el) => el.classList.add("in"));
-      return;
-    }
-    items.forEach((el) => {
+    if (reduced) return;                       // motion off: everything visible
+
+    const items = [...document.querySelectorAll(".reveal")];
+    if (!items.length) return;
+    if (!("IntersectionObserver" in window)) return;   // content already visible
+
+    // Only elements that start BELOW the viewport are candidates. Anything
+    // already on screen stays visible from the first paint — that is what
+    // stops the page from appearing to "load in" as you scroll down.
+    const vh = window.innerHeight;
+    const pending = items.filter((el) => {
+      const r = el.getBoundingClientRect();
+      return r.top > vh * 0.92;
+    });
+
+    pending.forEach((el) => {
       const siblings = [...el.parentElement.children].filter((c) =>
         c.classList.contains("reveal")
       );
-      // tiny stagger — enough to feel intentional, short enough not to lag the scroll
-      el.style.setProperty("--d", siblings.indexOf(el) * 0.045 + "s");
+      el.style.setProperty("--d", siblings.indexOf(el) * 0.035 + "s");
+      el.classList.add("js-reveal");
     });
+
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in");
-            io.unobserve(entry.target);
-          }
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);          // one-way: never re-observed
         });
       },
-      // fire slightly before the element reaches the viewport so it never
-      // looks like content is popping in after the fact
-      { threshold: 0, rootMargin: "0px 0px 80px 0px" }
+      { threshold: 0, rootMargin: "0px 0px 70px 0px" }
     );
-    items.forEach((el) => io.observe(el));
+
+    pending.forEach((el) => io.observe(el));
+
+    // Safety net: if the observer never fires (e.g. the element is somehow
+    // already in view after a layout shift), reveal it after a moment.
+    setTimeout(() => {
+      pending.forEach((el) => {
+        if (!el.classList.contains("in")) el.classList.add("in");
+      });
+    }, 2500);
   }
 
   /* ── Parallax engine ──────────────────────────────────── */
