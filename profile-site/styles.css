@@ -660,6 +660,11 @@ main { position: relative; z-index: 2; }
   letter-spacing: -.015em;
 }
 .body-lede { font-size: clamp(18px, 2.2vw, 22px); line-height: 1.55; color: var(--text); }
+/* The brand paragraph. Same body rhythm as the paragraph above it, with
+   the three mark names held at --text so the spellings catch the eye
+   without turning into a keyword dump. */
+.body-brand { color: var(--text-dim); }
+.body-brand strong { color: var(--text); font-weight: 600; }
 
 .status-dot {
   display: inline-block; width: 9px; height: 9px; border-radius: 50%;
