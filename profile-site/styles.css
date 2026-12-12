@@ -807,8 +807,9 @@ main { position: relative; z-index: 1; }
 .social-linkedin:hover .social-icon  { background: #0a66c2; }
 .social-whatsapp:hover .social-icon  { background: #25d366; }
 
-/* WhatsApp exposes a username only — nothing to open, so the card is
-   deliberately inert: no pointer, no lift, no hover state. */
+/* Inert social cards — Connect is display-only for now (WhatsApp has no
+   link at all). No pointer, no lift, no brand-colour hover: nothing about
+   the card suggests it can be clicked. */
 .social-card.is-static {
   cursor: default;
   user-select: text;
