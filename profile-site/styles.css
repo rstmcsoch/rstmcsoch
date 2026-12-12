@@ -787,7 +787,7 @@ main { position: relative; z-index: 1; }
   padding: 24px 26px;
   transition: transform .4s var(--ease-spring), border-color .4s, box-shadow .4s;
 }
-.social-card:not(.is-static):hover { transform: translateY(-6px) scale(1.02); border-color: rgba(255, 122, 24, .5); box-shadow: var(--shadow); }
+.social-card:hover { transform: translateY(-6px) scale(1.02); border-color: rgba(255, 122, 24, .5); box-shadow: var(--shadow); }
 .social-icon {
   flex: none; width: 52px; height: 52px; border-radius: 50%;
   display: grid; place-items: center;
@@ -798,8 +798,8 @@ main { position: relative; z-index: 1; }
 
 /* On hover each icon keeps its own identity — real brand colour, no
    generic gradient wash that made every network look the same. */
-.social-card:not(.is-static):hover .social-icon { border-color: transparent; }
-.social-card:not(.is-static):hover .social-icon svg { fill: #fff; }
+.social-card:hover .social-icon { border-color: transparent; }
+.social-card:hover .social-icon svg { fill: #fff; }
 .social-github:hover .social-icon    { background: #24292f; }
 .social-x:hover .social-icon         { background: #0f1419; }
 .social-instagram:hover .social-icon { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
@@ -808,22 +808,12 @@ main { position: relative; z-index: 1; }
 .social-whatsapp:hover .social-icon  { background: #25d366; }
 
 /* Inert social cards — Connect is display-only for now (WhatsApp has no
-   link at all). No pointer, no lift, no brand-colour hover: nothing about
-   the card suggests it can be clicked. */
+   link at all). Hover and focus styling behave exactly like the linked
+   cards so the section still feels alive; only navigation is removed. */
 .social-card.is-static {
   cursor: default;
   user-select: text;
 }
-.social-card.is-static:hover {
-  transform: none;
-  border-color: var(--line);
-  box-shadow: none;
-}
-.social-card.is-static:hover .social-icon {
-  background: var(--surface-2);
-  border-color: var(--line);
-}
-.social-card.is-static:hover .social-icon svg { fill: var(--text); }
 .social-note {
   display: block;
   font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em;
