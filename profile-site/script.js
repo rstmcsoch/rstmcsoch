@@ -27,28 +27,71 @@
 
   applyTheme(saved === "light" || saved === "dark" ? saved : "dark");
 
-  let pulling = false;
-  if (lamp) {
-    lamp.addEventListener("click", () => {
-      if (pulling) return;
-      pulling = true;
-      lamp.classList.add("pulling");
-      // theme flips mid-pull, with a burst of light from the lamp
-      setTimeout(() => {
-        const next = root.dataset.theme === "dark" ? "light" : "dark";
-        applyTheme(next);
-        try { localStorage.setItem(THEME_KEY, next); } catch { /* storage unavailable */ }
-        if (sweep) {
-          sweep.classList.remove("go");
-          void sweep.offsetWidth; // restart animation
-          sweep.classList.add("go");
-        }
-      }, 260);
-      setTimeout(() => {
-        lamp.classList.remove("pulling");
-        pulling = false;
-      }, 800);
+  function switchTheme() {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch { /* storage unavailable */ }
+    if (sweep) {
+      sweep.classList.remove("go");
+      void sweep.offsetWidth; // restart animation
+      sweep.classList.add("go");
+    }
+  }
+
+  /* Real pull interaction — drag the thread down past the threshold
+     to switch theme. A plain click on the lamp does NOT switch. */
+  const thread = document.getElementById("lampThread");
+  if (lamp && thread && !reduced) {
+    const line = thread.querySelector(".lamp-thread-line");
+    const bead = thread.querySelector(".lamp-bead");
+    const BASE_H = 52, MAX_PULL = 80, THRESHOLD = 36;
+    let dragging = false, startY = 0, pull = 0;
+
+    const setPull = (dy) => {
+      pull = Math.max(0, Math.min(MAX_PULL, dy));
+      line.style.height = BASE_H + pull + "px";
+      bead.style.transform = `translateX(-50%) translateY(${pull}px)`;
+    };
+
+    thread.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      startY = e.clientY;
+      thread.classList.add("dragging");
+      try { thread.setPointerCapture(e.pointerId); } catch { /* noop */ }
+      e.preventDefault();
     });
+    thread.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      setPull(e.clientY - startY);
+    });
+    const release = () => {
+      if (!dragging) return;
+      const wasPull = pull;
+      dragging = false;
+      thread.classList.remove("dragging");
+      thread.classList.add("spring");
+      setPull(0);
+      setTimeout(() => thread.classList.remove("spring"), 520);
+      if (wasPull >= THRESHOLD) switchTheme();
+    };
+    thread.addEventListener("pointerup", release);
+    thread.addEventListener("pointercancel", release);
+
+    lamp.addEventListener("click", (e) => {
+      if (e.detail === 0) {
+        // keyboard activation (Enter/Space): play the pull animation
+        lamp.classList.add("pulling");
+        setTimeout(switchTheme, 260);
+        setTimeout(() => lamp.classList.remove("pulling"), 800);
+      } else if (!thread.contains(e.target)) {
+        // clicked the lamp body: wiggle the thread as a hint
+        thread.classList.add("wiggle");
+        setTimeout(() => thread.classList.remove("wiggle"), 550);
+      }
+    });
+  } else if (lamp) {
+    // Reduced motion / no thread element: plain click toggles
+    lamp.addEventListener("click", switchTheme);
   }
 
   /* ── Preloader / opening animation ────────────────────── */

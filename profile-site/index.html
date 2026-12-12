@@ -21,7 +21,7 @@
   <!-- ══════════ OPENING / PRELOADER ══════════ -->
   <div class="preloader" id="preloader" aria-hidden="true">
     <div class="preloader-inner">
-      <img class="preloader-logo" src="./assets/logo-clean.png" alt="" width="220" height="73">
+      <div class="preloader-logo"><span class="logo-mark logo-mark-lg">R</span><span class="logo-text logo-text-lg">RSTMC</span></div>
       <div class="preloader-bar"><span id="preloaderFill"></span></div>
       <p class="preloader-text" id="preloaderText">warming up the lamp…</p>
     </div>
@@ -38,7 +38,7 @@
   <div class="light-sweep" id="lightSweep" aria-hidden="true"></div>
 
   <!-- ══════════ LAMP PULL-THREAD THEME SWITCH ══════════ -->
-  <button class="lamp-toggle" id="lampToggle" type="button" aria-label="Pull the lamp thread to switch between dark and light mode" title="Pull the thread — switch theme">
+  <button class="lamp-toggle" id="lampToggle" type="button" aria-label="Pull the lamp thread down to switch between dark and light mode" title="Drag the thread down to switch theme">
     <span class="lamp-glow" aria-hidden="true"></span>
     <span class="lamp-cord" aria-hidden="true"></span>
     <svg class="lamp-svg" viewBox="0 0 120 150" aria-hidden="true">
@@ -61,14 +61,14 @@
       <ellipse cx="60" cy="126" rx="30" ry="9" fill="url(#stemGrad)"/>
       <ellipse cx="60" cy="122" rx="22" ry="6" fill="#1b1730"/>
     </svg>
-    <span class="lamp-thread" aria-hidden="true"><span class="lamp-bead"></span></span>
-    <span class="lamp-hint">pull me</span>
+    <span class="lamp-thread" id="lampThread"><span class="lamp-thread-line"></span><span class="lamp-bead"></span></span>
+    <span class="lamp-hint">pull the thread</span>
   </button>
 
   <!-- ══════════ NAV ══════════ -->
   <header class="nav" id="nav">
     <a class="nav-logo" href="#top" aria-label="Rustam Chaturvedi — home">
-      <img src="./assets/logo-clean.png" alt="RSTMC" width="104" height="35">
+      <span class="logo-mark">R</span><span class="logo-text">RSTMC</span>
     </a>
     <nav class="nav-links" aria-label="Main navigation">
       <a href="#about">About</a>
@@ -154,7 +154,7 @@
         <div class="about-photos">
           <figure class="photo-card photo-city reveal" data-parallax="0.10">
             <img src="./assets/city.jpg" alt="A busy junction in my city with the metro flyover and the pink horse sculpture" loading="lazy">
-            <figcaption>Home turf — Pimpri, Maharashtra</figcaption>
+            <figcaption>Home - Pune</figcaption>
           </figure>
           <figure class="photo-card photo-river reveal" data-parallax="-0.14">
             <img src="./assets/river.jpg" alt="A calm river flowing past the city, monsoon season" loading="lazy">
@@ -176,7 +176,7 @@
 
       <div class="labs-card reveal">
         <div class="labs-glow" aria-hidden="true"></div>
-        <img class="labs-logo" src="./assets/logo-grunge.png" alt="DYPOL LABS" width="260" height="87" loading="lazy">
+        <div class="labs-logo">DYPOL LABS</div>
         <p class="labs-role"><span class="status-dot"></span> Founder &amp; CEO — Rustam Chaturvedi</p>
         <p class="labs-copy">DYPOL LABS is my independent product studio. I build small, focused tools for students and tech-curious readers — software that is private, fast and genuinely useful. No ads, no trackers, no noise. Just products that respect your time.</p>
         <div class="labs-stats">
@@ -336,7 +336,7 @@
   <!-- ══════════ FOOTER ══════════ -->
   <footer class="footer">
     <div class="footer-inner reveal">
-      <img class="footer-logo" src="./assets/logo-grunge.png" alt="RSTMC" width="200" height="67" loading="lazy">
+      <div class="footer-logo"><span class="logo-mark">R</span><span class="logo-text">RSTMC</span></div>
       <p class="footer-quote">Keep learning · Keep building · Keep exploring</p>
       <a class="btn btn-primary" href="#top">Back to top <span aria-hidden="true">↑</span></a>
       <div class="footer-bottom">
