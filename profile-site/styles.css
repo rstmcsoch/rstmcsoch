@@ -16,17 +16,18 @@
 /* Lexend — the header wordmark face. Self-hosted for the same reason as
    Viga below: a pull from Google Fonts would render "RSTMC" in the
    fallback first and then swap, and Lexend's wider, looser letterforms
-   make that reflow obvious. Only the 800 weight is shipped - the lockup
-   asks for nothing else, so a single Latin subset is the whole cost.
+   make that reflow obvious. Only the 600 weight is shipped - the two
+   wordmarks that use it ask for nothing else, so one Latin subset is the
+   whole cost.
    Lexend's Latin unicode-range matches Viga's, so the two share the
    same subsetting with no coverage gaps for the lockup. */
 @font-face {
   font-family: "Lexend";
   font-style: normal;
-  font-weight: 800;
+  font-weight: 600;
   font-display: swap;
-  src: url("./assets/fonts/lexend-latin-800-normal.woff2") format("woff2"),
-       url("./assets/fonts/lexend-latin-800-normal.woff") format("woff");
+  src: url("./assets/fonts/lexend-latin-600-normal.woff2") format("woff2"),
+       url("./assets/fonts/lexend-latin-600-normal.woff") format("woff");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
                  U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
                  U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF,
@@ -583,16 +584,19 @@ body.ready .nav { transform: translateY(0); }
      keep Space Grotesk 700 at 28px / 42px exactly as they were. Changing
      the base class instead would have dragged all three along with it.
 
-     26.4px is +20% on the 22px this used to run at. Lexend 800 is the
-     "little bit bold" - two steps over the old 700, but still short of
-     900, which closed the counters up and read as heavy rather than
-     confident.
+     26.4px is +20% on the 22px this used to run at. Lexend 600 is the
+     settled weight: 700 was indistinguishable from the Space Grotesk it
+     replaced, 800 read heavier than intended, and 900 closed the
+     counters up entirely.
 
      Lexend carries generous sidebearings of its own, so the +.02em the
      Space Grotesk version needed only strung the letters out; slightly
-     negative tracking pulls the lockup back together at this size. */
+     negative tracking pulls the lockup back together at this size.
+
+     The footer wordmark picks this up through the rule further down -
+     both share one face, one weight and one tracking value. */
   font-family: var(--font-lockup);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 26.4px;
   letter-spacing: -.01em;
   background-image: var(--brand-fixed);
@@ -1202,7 +1206,16 @@ main { position: relative; z-index: 2; }
   display: inline-flex; align-items: center; gap: 12px;
   margin-bottom: 20px; position: relative;
 }
-.footer-logo .logo-text { font-size: 28px; }
+/* Same Lexend 600 treatment as the header lockup, at the footer's own
+   28px. The face, weight and tracking come from the same three values
+   the nav rule sets so the two wordmarks cannot drift apart; only the
+   size is local to this one. */
+.footer-logo .logo-text {
+  font-family: var(--font-lockup);
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: -.01em;
+}
 .footer-quote {
   font-family: var(--font-display); font-size: clamp(19px, 2.6vw, 26px); font-weight: 500;
   margin-bottom: 32px; position: relative;
