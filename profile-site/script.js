@@ -287,7 +287,53 @@
     syncNav();
   }
 
-  /* ── Footer year ──────────────────────────────────────── */  /* ── Footer year ──────────────────────────────────────── */
+  /* ── Soft copy guard ──────────────────────────────────────
+     Stops the easy routes a casual visitor would use: drag-select,
+     ctrl+A, ctrl+C, ctrl+X, and dragging an image off the page.
+     Deliberately NOT hardened — no contextmenu blocking, no
+     document-wide key swallowing, no devtools tricks. Anyone who
+     can open devtools, disable CSS, or use a browser extension
+     gets through immediately, which is the intended ceiling.
+     Nothing here touches clicks, hovers, focus, or scrolling.
+     Fields stay fully usable if any are ever added. */
+  (function guardCopy() {
+    const editable = (el) =>
+      el && (el.isContentEditable ||
+        /^(input|textarea)$/i.test(el.tagName));
+
+    ["copy", "cut"].forEach((type) =>
+      document.addEventListener(
+        type,
+        (e) => {
+          if (!editable(e.target)) e.preventDefault();
+        },
+        true
+      )
+    );
+
+    document.addEventListener("dragstart", (e) => {
+      if (e.target && e.target.tagName === "IMG") e.preventDefault();
+    });
+
+    document.addEventListener(
+      "keydown",
+      (e) => {
+        const mod = e.ctrlKey || e.metaKey;
+        if (!mod || e.altKey) return;
+        const key = e.key.toLowerCase();
+        if (editable(e.target)) return;
+        if (key === "a") {
+          // let the browser paint a selection first, then drop it
+          requestAnimationFrame(() => window.getSelection()?.removeAllRanges());
+        } else if (key === "c" || key === "x") {
+          e.preventDefault();
+        }
+      },
+      true
+    );
+  })();
+
+  /* ── Footer year ──────────────────────────────────────── */
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 })();
