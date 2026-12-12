@@ -11,6 +11,8 @@
   --blue: #3b82f6;
   --grad: linear-gradient(100deg, var(--orange), var(--amber) 32%, var(--purple) 68%, var(--blue));
   --grad-soft: linear-gradient(120deg, rgba(255,122,24,.16), rgba(255,176,32,.10) 35%, rgba(139,92,246,.14) 70%, rgba(59,130,246,.16));
+  /* fixed brand ramp — used by the header lockup so it never changes with theme */
+  --brand-fixed: linear-gradient(100deg, #ea580c, #d946ef 42%, #7c3aed 70%, #2563eb);
   --radius-lg: 36px;
   --radius-md: 28px;
   --radius-sm: 20px;
@@ -191,7 +193,6 @@ strong { font-weight: 600; }
   display: inline-flex; align-items: center; gap: 14px;
   margin-bottom: 26px; animation: logo-in 1s var(--ease-out) both;
 }
-.logo-mark-lg { width: 56px; height: 56px; font-size: 29px; border-radius: 19px; }
 .logo-text-lg { font-size: 42px; }
 @keyframes logo-in { from { opacity: 0; transform: translateY(16px) scale(.96); } to { opacity: 1; transform: none; } }
 .preloader-bar {
@@ -311,22 +312,30 @@ strong { font-weight: 600; }
   transition: transform .8s var(--ease-out) .1s, background .8s var(--ease-out);
 }
 body.ready .nav { transform: translateY(0); }
-/* Text wordmark — gradient, adapts to both themes */
+/* Brand marks — every icon lives in a circular frame */
 .nav-logo { display: inline-flex; align-items: center; gap: 10px; }
-.logo-mark {
-  display: inline-grid; place-items: center;
-  width: 36px; height: 36px; border-radius: 50%;
-  background: var(--grad); color: #fff;
-  font-family: var(--font-display); font-weight: 700; font-size: 19px;
-  box-shadow: 0 8px 20px -6px rgba(255, 122, 24, .55);
-  flex: none;
+.logo-icon {
+  flex: none; border-radius: 50%;
+  object-fit: cover; display: block;
+  background: #0d0a1a;
+  box-shadow: 0 0 0 2px rgba(255, 122, 24, .38), 0 8px 20px -8px rgba(0, 0, 0, .55);
+  transition: box-shadow .35s var(--ease-out), transform .35s var(--ease-spring);
 }
+.nav-logo:hover .logo-icon { transform: scale(1.06); box-shadow: 0 0 0 3px rgba(255, 122, 24, .6), 0 10px 24px -8px rgba(255, 122, 24, .5); }
+.logo-icon-lg { width: 52px; height: 52px; }
+.logo-icon-xl { width: 76px; height: 76px; }
 .logo-text {
   font-family: var(--font-display); font-weight: 700; font-size: 22px;
   letter-spacing: .02em;
   background: var(--grad);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent; color: transparent;
+}
+/* header lockup is intentionally theme-independent */
+.nav-logo .logo-text {
+  background-image: var(--brand-fixed);
+  -webkit-background-clip: text; background-clip: text;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .16));
 }
 
 .nav-links { display: flex; gap: 6px; margin-left: auto; }
@@ -580,12 +589,16 @@ main { position: relative; z-index: 1; }
   filter: blur(30px); pointer-events: none;
 }
 .labs-logo {
+  display: flex; align-items: center; justify-content: center;
+  gap: clamp(14px, 2vw, 20px); flex-wrap: wrap;
+  margin-bottom: 22px; position: relative;
+}
+.labs-logo-text {
   font-family: var(--font-display); font-weight: 700;
-  font-size: clamp(40px, 6vw, 64px); letter-spacing: .01em;
+  font-size: clamp(34px, 5.4vw, 60px); letter-spacing: .01em;
   background: var(--grad);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent; color: transparent;
-  margin-bottom: 22px; position: relative;
 }
 .labs-role {
   display: inline-flex; align-items: center;
@@ -635,10 +648,14 @@ main { position: relative; z-index: 1; }
 .product-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; position: relative; z-index: 1; }
 .product-icon {
   width: 58px; height: 58px; border-radius: 50%;
-  display: grid; place-items: center;
-  font-size: 24px; color: #fff;
-  background: var(--grad);
-  box-shadow: 0 12px 26px -8px rgba(255, 122, 24, .55);
+  object-fit: cover; display: block; flex: none;
+  background: #14102a;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .1), 0 12px 26px -10px rgba(0, 0, 0, .5);
+  transition: transform .45s var(--ease-spring), box-shadow .45s;
+}
+.product-card:hover .product-icon {
+  transform: scale(1.06) rotate(-3deg);
+  box-shadow: 0 0 0 2px rgba(255, 176, 32, .55), 0 14px 30px -10px rgba(255, 122, 24, .5);
 }
 .product-badge {
   font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
@@ -752,7 +769,6 @@ main { position: relative; z-index: 1; }
   display: inline-flex; align-items: center; gap: 12px;
   margin-bottom: 20px; position: relative;
 }
-.footer-logo .logo-mark { width: 44px; height: 44px; font-size: 23px; border-radius: 50%; }
 .footer-logo .logo-text { font-size: 28px; }
 .footer-quote {
   font-family: var(--font-display); font-size: clamp(19px, 2.6vw, 26px); font-weight: 500;
@@ -785,7 +801,12 @@ main { position: relative; z-index: 1; }
   .skill-grid { grid-template-columns: 1fr; }
   .social-grid { grid-template-columns: 1fr; }
   .nav { padding-right: 118px; gap: 14px; }
+  .nav-logo { gap: 8px; }
+  .nav-logo .logo-icon { width: 34px; height: 34px; }
+  .nav-logo .logo-text { font-size: 19px; }
   .nav-cta { display: none; }
+  .labs-logo { flex-direction: column; gap: 12px; }
+  .logo-icon-xl { width: 68px; height: 68px; }
   .lamp-toggle { right: 6px; width: 78px; }
   .lamp-svg { width: 62px; }
   .chip-1 { left: 0; } .chip-2 { right: 0; } .chip-3 { left: 0; } .chip-4 { right: 0; }
