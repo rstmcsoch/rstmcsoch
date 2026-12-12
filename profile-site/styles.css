@@ -102,8 +102,80 @@ body {
 
 ::selection { background: var(--orange); color: #fff; }
 
-img { max-width: 100%; display: block; }
+/* ── Copy guard ────────────────────────────────────────────
+   Deliberately soft: this is a politeness signal, not security.
+   It stops careless drag-select and ctrl+A, and any user who knows
+   how to open devtools or disable CSS can bypass it in seconds.
+   Interaction is untouched — links, buttons, dragging the thread,
+   and text entry all behave normally. */
+body {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+/* form fields and anything genuinely meant to be copied stay selectable */
+input, textarea, [contenteditable="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  user-select: text;
+}
+
+img {
+  max-width: 100%; display: block;
+  -webkit-user-drag: none;   /* no drag-image-to-desktop */
+  user-select: none;
+}
 a { color: inherit; text-decoration: none; }
+
+/* ── Browser click chrome: removed ────────────────────────────
+   Two default browser decorations fire on tap/click and both draw a
+   hard-edged rectangle that ignores border-radius, so every round
+   button and pill gets a square blue/grey box stamped over it:
+
+   1. -webkit-tap-highlight-color — the translucent light-blue flash
+      on tap. Default is a blue overlay on a plain square box.
+   2. the focus ring — a solid rectangle hugging the element's
+      border box.
+
+   Both are off. Feedback on press now comes from our own :active
+   states (below), which follow each element's real shape. Keyboard
+   users still get a visible ring via :focus-visible, correctly
+   rounded to the element. */
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+  border-radius: inherit;
+}
+/* round / pill shaped controls get a ring that matches their silhouette */
+.btn:focus-visible,
+.nav-cta:focus-visible,
+.nav-links a:focus-visible,
+.logo-icon:focus-visible,
+.social-icon:focus-visible,
+.social-card:focus-visible,
+.hero-socials a:focus-visible,
+.thread-pull:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+  border-radius: 99px;
+}
+.logo-icon:focus-visible,
+.social-icon:focus-visible,
+.social-card:focus-visible,
+.hero-socials a:focus-visible,
+.thread-pull:focus-visible { border-radius: 50%; }
+.social-card:focus-visible { border-radius: 26px; }
+
+/* mouse users: no ring at all, the hover state carries the feedback */
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible),
+[tabindex]:focus:not(:focus-visible) { outline: none; }
+
 
 h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; margin: 0; letter-spacing: -.02em; }
 p { margin: 0; }
@@ -234,7 +306,6 @@ strong { font-weight: 600; }
   width: 76px; height: 108px;      /* generous hit area, invisible */
   padding: 0; border: 0; background: none;
   cursor: grab; touch-action: none;
-  -webkit-tap-highlight-color: transparent;
   display: flex; justify-content: center;
   z-index: 4;
 }
@@ -818,7 +889,6 @@ main { position: relative; z-index: 1; }
    cards so the section still feels alive; only navigation is removed. */
 .social-card.is-static {
   cursor: default;
-  user-select: text;
 }
 .social-note {
   display: block;
@@ -913,3 +983,19 @@ main { position: relative; z-index: 1; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; }
 }
+
+
+/* ── Press feedback (replaces the browser's blue flash) ───────
+   A quick inward nudge, matching the hover lift already on these
+   elements. Cheap: opacity/transform only, no layout work. */
+.btn:active,
+.nav-cta:active {
+  transform: translateY(-1px) scale(.97);
+  transition-duration: .08s;
+}
+.nav-links a:active { opacity: .6; }
+.social-icon:active,
+.logo-icon:active,
+.hero-socials a:active { transform: scale(.9); }
+.social-card:active { transform: scale(.985); }
+.thread-pull:active { cursor: grabbing; }
