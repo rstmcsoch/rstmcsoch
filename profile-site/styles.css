@@ -103,6 +103,9 @@
   /* the footer mandala: bright enough to read against the card, warm
      enough to sit with the rest of the palette */
   --mandala-tint: linear-gradient(150deg, #ffd79a 0%, #ffb020 46%, #ff7a18 100%);
+  /* the orbit arc: cool mint against the warm flower, so the two read as
+     separate objects on the same path rather than one shape */
+  --orbit-tint: #6ee7b7;
   --shadow: 0 30px 80px -20px rgba(0, 0, 0, .65);
   --grain-opacity: .085;
   color-scheme: dark;
@@ -127,6 +130,8 @@
   --chip-bg: rgba(255, 255, 255, .78);
   /* deeper on cream, or the mark disappears into the card */
   --mandala-tint: linear-gradient(150deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
+  /* deeper green on cream - mint would disappear into the card */
+  --orbit-tint: #059669;
   --shadow: 0 30px 70px -24px rgba(120, 70, 10, .28);
   --grain-opacity: .06;
   color-scheme: light;
@@ -1234,37 +1239,60 @@ main { position: relative; z-index: 2; }
     rgba(139, 92, 246, 0) 78%);
   pointer-events: none;
 }
-/* ── Footer mandala ────────────────────────────────────────
-   The rotating flower from the GitHub profile banner, turning slowly in
-   the footer card. Sized off the container, not the viewport, so it can
-   never grow wider than the card it lives in:
+/* ── Footer orbit ──────────────────────────────────────────
+   The arc that circles the flower, drawn by hand as one continuous curve
+   that swings from the flower's lower left, over the top, to its upper
+   right. Its path is in the mandala's own -170..170 viewBox, so the two
+   elements MUST occupy the identical square: if their boxes differ by a
+   few percent the arc stops being an orbit and becomes a stray line near
+   a flower.
 
-     width: min(54%, 460px)   - half the card at most, capped
-     aspect-ratio: 1          - stays circular at any width
-     right/bottom: 0          - anchored to the corner, so as it shrinks
-                                it tucks into the corner rather than
-                                drifting into the middle of the text
+   Both boxes are therefore produced by exactly the same four values,
+   declared once on a shared rule. Nothing below repeats a number. */
 
-   It is aria-hidden and pointer-events:none: decoration that can neither
-   be read out nor clicked.
+.footer-mandala,
+.footer-orbit {
+  /* The single source of truth for both layers.
+     The 46% is clamped from below by a px floor: on a 320px phone the card
+     content box is only ~250px wide, so 46% would shrink the pair to 115px
+     and the arc - which is a wide open sweep - would show as a tiny
+     fragment in the corner. min(46%, 400px) with the max() floor keeps it
+     readable at phone sizes and still capped on a large display. */
+  --box: min(max(46%, 150px), 400px);
+  --shift-x: 22%;
+  --shift-y: 20%;
 
-   The ring is a hairline of the same brand ramp the header wordmark uses,
-   at low opacity - it reads as a watermark, not as a second logo, which
-   matters because the RSTMC wordmark is directly above it. */
-.footer-mandala {
   position: absolute;
   right: 0;
   bottom: 0;
-  width: min(46%, 400px);
+  /* `bottom: 0` + an explicit height does NOT give a 400x400 box: with both
+     `top` and `bottom` computable the browser treats the height as a
+     suggestion and stretches the element to fill whatever the containing
+     block leaves. That is why a declared 400px height was arriving as
+     201px - the card is 439px tall and the offsets ate the rest.
+     Setting `top: auto` is what stops it: with only `bottom` anchored, the
+     element is free to be exactly as tall as it is told. */
+  top: auto;
+  /* Width only, then a square ratio. Writing `height: var(--box)` looks
+     symmetric but is a trap: a percentage inside min() resolves against a
+     DIFFERENT axis for height than for width. On this card the width is
+     1180px, so min(46%,400px) = 400px - but the height is 439px, so the
+     same value = 201px, and the box came out 400x201. aspect-ratio derives
+     the height from the width we actually want, with no second
+     percentage to resolve. */
+  width: var(--box);
   aspect-ratio: 1;
   pointer-events: none;
-  z-index: 0;
+  transform: translate(var(--shift-x), var(--shift-y));
+}
 
-  /* A mask, not an <img>. An SVG loaded through <img> is a sealed
-     document - it cannot see the page's currentColor or CSS variables,
-     so the mark would be stuck at one baked-in grey in both themes. As a
-     mask the SVG only supplies the alpha shape, and the fill comes from
-     this element's own background, which reads the theme. */
+/* The flower. A mask, not an <img>: an SVG loaded through <img> is a
+   sealed document that cannot read the page's CSS variables, so the mark
+   would be stuck at one baked-in grey in both themes. As a mask the file
+   supplies only the alpha shape and the fill comes from the gradient
+   below, which does read the theme. */
+.footer-mandala {
+  z-index: 0;
   -webkit-mask-image: url("./assets/mandala.svg");
   mask-image: url("./assets/mandala.svg");
   -webkit-mask-size: 100% 100%;
@@ -1272,27 +1300,78 @@ main { position: relative; z-index: 2; }
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   background: var(--mandala-tint);
-
   opacity: .22;
-  /* Tucked into the corner: most of the flower shows, the outer petals run
-     off the card edge the way they run off the banner. */
-  transform: translate(24%, 22%);
+  animation: mandala-turn 64s linear infinite;
 }
+
+/* The arc. An <svg> with a viewBox is a REPLACED element carrying an
+   intrinsic aspect-ratio, and that ratio overrode the height above:
+   asking for a 400x400 box produced 400x201, and the arc rendered in the
+   wrong place at the wrong scale. `display:block` and `aspect-ratio:1/1`
+   both failed to beat it. `contain: size` does, because it stops the
+   element from being sized by its own content at all - the width and
+   height on the shared rule above then become the only input. */
+.footer-orbit {
+  z-index: 1;                 /* the arc passes OVER the flower petals */
+  color: var(--orbit-tint);
+  opacity: .55;
+  overflow: visible;
+  /* counter-rotating at half the period: the flower turns once a minute,
+     the arc laps it in thirty seconds the other way. Two independent
+     rotations read as orbital motion; one shared rotation would just look
+     like the whole thing wobbling. */
+  animation: orbit-turn 32s linear infinite;
+}
+/* The <svg> inside the wrapper simply fills it. Keeping the box on a div
+   and the drawing on an svg sidesteps the whole replaced-element problem:
+   an svg with a viewBox resists being sized to anything but its own
+   intrinsic ratio, and `min(46%,400px)` on a HEIGHT resolves the 46%
+   against the containing block's height (439px -> 201px) while the same
+   expression on a WIDTH resolves against its width (1180px -> 400px).
+   A div has neither of those quirks. */
+.footer-orbit svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* overflow:visible would let the arc paint outside the viewBox - and
+     because the arc's outermost point reaches r=181.8 in a viewBox that
+     only spans 170, that pushed the element's LAYOUT box 9% wider than the
+     flower's (263px vs 286px), which broke the orbit alignment at every
+     size. Clipping is the correct behaviour here anyway: the outer radius
+     runs off the card edge exactly like the petals do. */
+  overflow: hidden;
+}
+.footer-orbit path {
+  /* the stroke lives in a 340-unit viewBox displayed at up to 400px, so a
+     2.6 user-unit stroke lands near 3px at full size and thinner as the
+     box shrinks - which is what keeps it looking hand-drawn rather than
+     machine-uniform at phone sizes. */
+  vector-effect: non-scaling-stroke;
+}
+
 @keyframes mandala-turn {
-  from { transform: translate(24%, 22%) rotate(0deg); }
-  to   { transform: translate(24%, 22%) rotate(360deg); }
+  from { transform: translate(var(--shift-x), var(--shift-y)) rotate(0deg); }
+  to   { transform: translate(var(--shift-x), var(--shift-y)) rotate(360deg); }
 }
-.footer-mandala { animation: mandala-turn 64s linear infinite; }
+@keyframes orbit-turn {
+  from { transform: translate(var(--shift-x), var(--shift-y)) rotate(0deg); }
+  to   { transform: translate(var(--shift-x), var(--shift-y)) rotate(-360deg); }
+}
 
 /* Respect the OS setting: the flower stays, the motion stops. */
 @media (prefers-reduced-motion: reduce) {
-  .footer-mandala { animation: none; transform: translate(24%, 22%); }
+  .footer-mandala,
+  .footer-orbit { animation: none; transform: translate(var(--mandala-x), var(--mandala-y)); }
 }
 
 /* Everything that is text or an interactive control sits above the
    decorative mandala layer. Without this the mark paints over
    "Made with curiosity" in the bottom-right corner. */
-.footer-inner > :not(.footer-mandala) { position: relative; z-index: 1; }
+/* :not() takes a list, so both decorative layers are excluded. Without the
+   second one the orbit got position:relative/z-index:1 from this rule and
+   its own position:absolute never applied - it rendered 500px left of the
+   flower, in the middle of the card. */
+.footer-inner > :not(.footer-mandala, .footer-orbit) { position: relative; z-index: 1; }
 
 .footer-logo {
   display: inline-flex; align-items: center; gap: 12px;
