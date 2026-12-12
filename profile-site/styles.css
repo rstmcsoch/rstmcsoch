@@ -299,19 +299,41 @@ strong { font-weight: 600; }
 [data-theme="dark"] .lamp-bulb { opacity: .25; }
 
 /* ── Nav ────────────────────────────────────────────────── */
+/* Floating pill header. Sits at 100% when the page is at the top and
+   compacts to 85% once you scroll, expanding back at the very top.
+   Scaling from the top centre keeps the shrink symmetrical. */
 .nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 65;
+  position: fixed; top: 16px;
+  left: 16px; right: 156px;           /* right inset keeps the lamp clear */
+  max-width: 1240px; margin-inline: auto;
+  z-index: 65;
   display: flex; align-items: center; gap: 28px;
-  padding: 18px clamp(20px, 4vw, 48px);
-  padding-right: 130px;
+  padding: 12px 12px 12px 22px;
   background: var(--nav-bg);
-  backdrop-filter: blur(18px) saturate(1.4);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  border-bottom: 1px solid var(--line);
-  transform: translateY(-110%);
-  transition: transform .8s var(--ease-out) .1s, background .8s var(--ease-out);
+  backdrop-filter: blur(22px) saturate(1.6);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: 0 18px 50px -22px rgba(0, 0, 0, .55), 0 2px 10px -4px rgba(0, 0, 0, .25);
+  transform-origin: 50% 0;
+  transform: translateY(-160%) scale(1);
+  transition:
+    transform .6s var(--ease-out),
+    padding .6s var(--ease-out),
+    box-shadow .6s var(--ease-out),
+    background .6s var(--ease-out),
+    border-color .6s var(--ease-out);
+  will-change: transform;
 }
-body.ready .nav { transform: translateY(0); }
+body.ready .nav { transform: translateY(0) scale(1); }
+
+/* compacted — exactly 15% smaller, tighter shadow */
+.nav.is-compact {
+  padding: 9px 10px 9px 18px;
+  box-shadow: 0 12px 34px -18px rgba(0, 0, 0, .6), 0 1px 6px -2px rgba(0, 0, 0, .3);
+}
+body.ready .nav.is-compact { transform: translateY(0) scale(.85); }
+
 /* Brand marks — every icon lives in a circular frame */
 .nav-logo { display: inline-flex; align-items: center; gap: 10px; }
 .logo-icon {
@@ -347,13 +369,20 @@ body.ready .nav { transform: translateY(0); }
 .nav-links a:hover { color: var(--text); background: var(--surface-2); }
 
 .nav-cta {
-  font-size: 14px; font-weight: 600;
-  padding: 10px 22px; border-radius: 99px;
-  background: var(--grad); color: #fff;
-  box-shadow: 0 8px 24px -8px rgba(255, 122, 24, .55);
-  transition: transform .3s var(--ease-spring), box-shadow .3s;
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13.5px; font-weight: 600;
+  padding: 11px 20px; border-radius: 99px;
+  /* black on light, white on dark */
+  background: var(--text); color: var(--bg);
+  border: 1px solid transparent;
+  box-shadow: 0 8px 22px -10px rgba(0, 0, 0, .55);
+  transition: transform .3s var(--ease-spring), box-shadow .3s, background .5s, color .5s;
+  margin-left: 4px;
+  flex: none;
 }
-.nav-cta:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 14px 30px -8px rgba(255, 122, 24, .6); }
+.nav-cta svg { width: 15px; height: 15px; fill: currentColor; }
+.nav-cta:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 14px 28px -10px rgba(0, 0, 0, .65); }
+[data-theme="light"] .nav-cta { box-shadow: 0 8px 22px -12px rgba(40, 24, 8, .8); }
 
 /* ── Shared ─────────────────────────────────────────────── */
 main { position: relative; z-index: 1; }
@@ -691,10 +720,13 @@ main { position: relative; z-index: 1; }
 .skill-icon {
   width: 54px; height: 54px; border-radius: 50%;
   display: grid; place-items: center;
-  font-size: 22px; color: #fff; margin-bottom: 20px;
+  color: #fff; margin-bottom: 20px;
   background: var(--grad);
   box-shadow: 0 12px 26px -8px rgba(139, 92, 246, .5);
+  transition: transform .45s var(--ease-spring);
 }
+.skill-icon svg { width: 25px; height: 25px; display: block; }
+.skill-card:hover .skill-icon { transform: scale(1.1) rotate(-6deg); }
 .skill-card h3 { font-size: 20px; margin-bottom: 10px; }
 .skill-card p { font-size: 14.5px; color: var(--text-dim); margin-bottom: 18px; }
 .skill-level {
@@ -794,17 +826,24 @@ main { position: relative; z-index: 1; }
   .skill-grid { grid-template-columns: repeat(2, 1fr); }
   .social-grid { grid-template-columns: repeat(2, 1fr); }
   .nav-links { display: none; }
+  .nav { left: 16px; right: 16px; }
 }
 
 @media (max-width: 640px) {
   .product-grid { grid-template-columns: 1fr; }
   .skill-grid { grid-template-columns: 1fr; }
   .social-grid { grid-template-columns: 1fr; }
-  .nav { padding-right: 118px; gap: 14px; }
+  .nav {
+    top: 10px; left: 10px; right: 92px;   /* lamp keeps its corner */
+    gap: 10px; padding: 9px 12px 9px 14px;
+  }
+  body.ready .nav { transform: translateY(0) scale(1); }
+  body.ready .nav.is-compact { transform: translateY(0) scale(.86); }
   .nav-logo { gap: 8px; }
-  .nav-logo .logo-icon { width: 34px; height: 34px; }
-  .nav-logo .logo-text { font-size: 19px; }
-  .nav-cta { display: none; }
+  .nav-logo .logo-icon { width: 32px; height: 32px; }
+  .nav-logo .logo-text { font-size: 18px; }
+  .nav-cta { margin-left: auto; padding: 9px 14px; font-size: 12.5px; }
+  .nav-cta svg { width: 13px; height: 13px; }
   .labs-logo { flex-direction: column; gap: 12px; }
   .logo-icon-xl { width: 68px; height: 68px; }
   .lamp-toggle { right: 6px; width: 78px; }

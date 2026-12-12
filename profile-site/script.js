@@ -220,6 +220,39 @@
     requestFrame();
   }
 
+  /* ── Header compaction on scroll ───────────────────────
+     Any scroll past a small threshold compacts the floating pill
+     to 85%; returning to the very top expands it back to 100%. */
+  const nav = document.getElementById("nav");
+  if (nav) {
+    const COMPACT_AT = 24;   // px of scroll before compacting
+    const EXPAND_AT = 8;     // px from top before expanding again
+    let compacted = false;
+
+    const syncNav = () => {
+      const y = window.scrollY || document.documentElement.scrollTop;
+      if (!compacted && y > COMPACT_AT) {
+        compacted = true;
+        nav.classList.add("is-compact");
+      } else if (compacted && y < EXPAND_AT) {
+        compacted = false;
+        nav.classList.remove("is-compact");
+      }
+    };
+
+    let navTicking = false;
+    const onScroll = () => {
+      if (navTicking) return;
+      navTicking = true;
+      requestAnimationFrame(() => {
+        syncNav();
+        navTicking = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    syncNav();
+  }
+
   /* ── Footer year ──────────────────────────────────────── */
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
