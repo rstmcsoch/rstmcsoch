@@ -4,6 +4,28 @@
    round everything, a table-lamp pull-thread theme switch.
    ════════════════════════════════════════════════════════════ */
 
+/* ── Viga (self-hosted) ───────────────────────────────────────
+   The DYPOL LABS wordmark face. Self-hosted rather than pulled from
+   Google Fonts so the brand name never renders in Space Grotesk and
+   then swaps — Viga's letterforms are much wider, so a fallback flash
+   is a very visible reflow.
+
+   Viga ships a single weight (400) and has no bold. Anything asking
+   for 700 gets synthesised faux-bold, which smears its flat terminals,
+   so the wordmark rules below explicitly pin font-weight: 400. */
+@font-face {
+  font-family: "Viga";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/viga-latin-400-normal.woff2") format("woff2"),
+       url("./assets/fonts/viga-latin-400-normal.woff") format("woff");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+                 U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+                 U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF,
+                 U+FFFD;
+}
+
 :root {
   --orange: #ff7a18;
   --amber: #ffb020;
@@ -16,6 +38,7 @@
   --radius-lg: 36px;
   --radius-md: 28px;
   --radius-sm: 20px;
+  --font-brand: "Viga", "Space Grotesk", system-ui, sans-serif;
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -471,6 +494,18 @@ main { position: relative; z-index: 1; }
   text-transform: uppercase; color: var(--accent-text); margin-bottom: 8px;
 }
 .section-head h2 { font-size: clamp(34px, 5vw, 56px); font-weight: 700; }
+
+/* The DYPOL LABS wordmark is set in Viga in both places it appears —
+   the section heading and the card logo. Viga is a single-weight,
+   wide, squarish display face: 700 would be synthesised faux-bold, and
+   its default sidebearings are loose at large sizes, so tracking is
+   pulled slightly negative. */
+#labs .section-head h2,
+.labs-logo-text {
+  font-family: var(--font-brand);
+  font-weight: 400;
+  letter-spacing: -.015em;
+}
 .body-lede { font-size: clamp(18px, 2.2vw, 22px); line-height: 1.55; color: var(--text); }
 
 .status-dot {
@@ -719,8 +754,7 @@ main { position: relative; z-index: 1; }
   margin-bottom: 22px; position: relative;
 }
 .labs-logo-text {
-  font-family: var(--font-display); font-weight: 700;
-  font-size: clamp(34px, 5.4vw, 60px); letter-spacing: .01em;
+  font-size: clamp(34px, 5.4vw, 60px);
   background: var(--grad);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent; color: transparent;
