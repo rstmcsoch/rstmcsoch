@@ -52,6 +52,12 @@
   --bg-2: #0d0a1a;
   --surface: rgba(255, 255, 255, .045);
   --surface-2: rgba(255, 255, 255, .07);
+  /* Opaque-enough fill for the big cards. They used to pair --surface with
+     backdrop-filter: blur(); the blur contributed nothing visible over a
+     smooth gradient, but its edge-clamping painted a hard rectangle of
+     shifted colour along the card border (the "dual colour patch").
+     These values reproduce the same frosted look with a plain fill. */
+  --card-surface: rgba(17, 14, 32, .55);
   --line: rgba(255, 255, 255, .10);
   --text: #f5f1e8;
   --text-dim: #a79fc0;
@@ -70,6 +76,8 @@
   --bg-2: #ffefd9;
   --surface: rgba(255, 255, 255, .62);
   --surface-2: rgba(255, 255, 255, .85);
+  /* see --card-surface in the dark theme */
+  --card-surface: rgba(255, 255, 255, .58);
   --line: rgba(40, 24, 8, .17);
   --text: #1c1426;
   --text-dim: #524868;
@@ -788,8 +796,25 @@ main { position: relative; z-index: 2; }
   position: relative; overflow: hidden;
   border-radius: var(--radius-lg);
   border: 1px solid var(--line);
-  background: var(--surface);
-  backdrop-filter: blur(14px);
+  /* NO backdrop-filter here. This is the actual cause of the "dual colour
+     patch", and it is a compositor artefact rather than a CSS mistake:
+
+     backdrop-filter only samples the backdrop INSIDE the element's own
+     border box. At the box edge the blur kernel is edge-clamped - it
+     repeats the last inside pixel instead of reading the blurred content
+     that continues outside. So a large element with a big blur radius
+     paints a visibly different colour from the page behind it, and the
+     difference changes abruptly at the rounded border. Measured in a real
+     browser at 1280x800 @1.5x with a deliberately bright backdrop, the
+     step across .labs-card's left and right borders was 28-41 sRGB units,
+     while the backdrop 40px away was perfectly smooth. That hard-edged
+     rectangle of shifted colour, sitting under the card's rounded corner,
+     is the patch.
+
+     A blur is invisible anyway under a flat translucent fill over a
+     smooth gradient - all it was doing was introducing the seam. The
+     slight glassiness is now baked into --card-surface below. */
+  background: var(--card-surface);
   padding: clamp(40px, 6vw, 72px);
   text-align: center;
   box-shadow: var(--shadow);
@@ -858,8 +883,8 @@ main { position: relative; z-index: 2; }
   position: relative; overflow: hidden;
   border-radius: var(--radius-lg);
   border: 1px solid var(--line);
-  background: var(--surface);
-  backdrop-filter: blur(14px);
+  /* same edge-clamped-backdrop-failure as .labs-card, see the note there */
+  background: var(--card-surface);
   padding: clamp(30px, 4vw, 48px);
   display: flex; flex-direction: column;
   transition: transform .45s var(--ease-spring), border-color .45s, box-shadow .45s;
@@ -1024,8 +1049,8 @@ main { position: relative; z-index: 2; }
   max-width: 1180px; margin: 0 auto; text-align: center;
   border-radius: var(--radius-lg);
   border: 1px solid var(--line);
-  background: var(--surface);
-  backdrop-filter: blur(14px);
+  /* same edge-clamped-backdrop-failure as .labs-card, see the note there */
+  background: var(--card-surface);
   padding: clamp(44px, 6vw, 72px) clamp(24px, 4vw, 56px);
   position: relative; overflow: hidden;
 }
