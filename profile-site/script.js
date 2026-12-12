@@ -353,6 +353,48 @@
     );
   })();
 
+  /* ── Logo → clean home ────────────────────────────────────
+     The logo is a real <a href="/">, so it navigates to the site root
+     with no fragment. The only browser that needs help is the case
+     where the page is already sitting on a fragment (/ or /index.html
+     plus #top): removing a fragment is a same-document navigation, and
+     Safari has left the stale hash in the address bar for those. If we
+     are already on the root with a hash, clear it in place — that keeps
+     the no-reload behaviour (a reload would replay the 820ms preloader)
+     while leaving the URL genuinely clean. */
+  const logo = document.querySelector(".nav-logo");
+  if (logo) {
+    logo.addEventListener("click", (e) => {
+      const path = window.location.pathname.replace(/\/index\.html$/, "/");
+      if (path !== "/" || !window.location.hash) return; // let href="/" navigate
+      // Already at the root but carrying a stale #fragment: fix it in place.
+      e.preventDefault(); // avoid relying on a same-document no-op navigation
+      history.replaceState(null, "", path + window.location.search);
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    });
+  }
+
+  /* ── Back to top, without polluting the URL ───────────────
+     A plain href="#top" pushes /#top into the address bar and leaves it
+     there. That hash then rides along invisibly: the logo becomes
+     /#top-ish in history, and reloading or sharing the page carries a
+     fragment nobody asked for.
+
+     So scroll manually and never let the fragment land. history.replaceState
+     is used rather than a full navigation, because a real reload would
+     replay the 820ms preloader just to travel up the page. */
+  const toTop = document.querySelector('.footer a[href="#top"]');
+  if (toTop) {
+    toTop.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+      // drop any stale hash (e.g. from an older bookmark) without reloading
+      if (window.location.hash) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    });
+  }
+
   /* ── Footer year ──────────────────────────────────────── */
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
