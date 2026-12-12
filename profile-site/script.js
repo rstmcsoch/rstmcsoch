@@ -46,16 +46,38 @@
   if (thread && !reduced) {
     const line = thread.querySelector(".thread-line");
     const bead = thread.querySelector(".thread-bead");
-    const BASE_H = 62, MAX_PULL = 88, THRESHOLD = 28;
+    const MAX_PULL = 88, THRESHOLD = 28;
     let dragging = false, startY = 0, pull = 0;
+
+    /* The resting cord height is owned by CSS — 62px on desktop, 56px
+       under the mobile breakpoint. It used to be hardcoded to 62 here,
+       so on a phone the first pointerdown wrote 62px over a 56px cord
+       and the thread visibly hopped 6px the instant you grabbed it.
+       Measured once per drag, which is one layout read and costs nothing. */
+    let baseH = 62;
+    const readBaseH = () =>
+      parseFloat(getComputedStyle(line).height) || 62;
 
     const setPull = (dy) => {
       pull = Math.max(0, Math.min(MAX_PULL, dy));
-      line.style.height = BASE_H + pull + "px";
+      line.style.height = baseH + pull + "px";
       bead.style.translate = `-50% ${pull}px`;
     };
 
+    /* Snap the cord back to rest with no animation whatsoever.
+       Setting the inline style to its resting value is a single style
+       write with no transition in effect, so it lands in one frame.
+       Nothing here may add a transition class first — doing that in the
+       same recalc is exactly what produced the visible trail where the
+       cord crawled back into place over ~450ms. */
+    const snapBack = () => {
+      pull = 0;
+      line.style.height = "";
+      bead.style.translate = "";
+    };
+
     thread.addEventListener("pointerdown", (e) => {
+      baseH = readBaseH();          // 62 desktop / 56 mobile, from CSS
       dragging = true;
       startY = e.clientY;
       pull = 0;
@@ -74,9 +96,7 @@
       const wasPull = pull;
       dragging = false;
       thread.classList.remove("dragging");
-      thread.classList.add("spring");
-      setPull(0);
-      setTimeout(() => thread.classList.remove("spring"), 540);
+      snapBack();
       if (wasPull >= THRESHOLD) switchTheme();
     };
     thread.addEventListener("pointerup", release);
