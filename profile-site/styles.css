@@ -578,16 +578,16 @@ body.ready .nav { transform: translateY(0); }
    existed to lift a saturated rainbow off the pill; a near-white or
    near-black gradient does not need it and it only muddied the edges. */
 .nav-logo .logo-text {
-  /* Header lockup only. Everything the round-26 restyle changes - the
-     face, the weight, the size and the tracking - is scoped here on
-     purpose: the footer and preloader wordmarks also wear .logo-text and
-     keep Space Grotesk 700 at 28px / 42px exactly as they were. Changing
-     the base class instead would have dragged all three along with it.
+  /* Header lockup only. The size, face, weight and tracking - all of it
+     the wordmark restyle changes - are scoped here on purpose: the
+     preloader wordmark also wears .logo-text and keeps Space Grotesk 700
+     at 42px exactly as it was. Changing the base class instead would
+     have dragged both along with it.
 
-     26.4px is +20% on the 22px this used to run at. Lexend 600 is the
-     settled weight: 700 was indistinguishable from the Space Grotesk it
-     replaced, 800 read heavier than intended, and 900 closed the
-     counters up entirely.
+     31.68px is 22px grown by 20% twice: once to 26.4px, then again to
+     here. Lexend 600 is the settled weight: 700 was indistinguishable
+     from the Space Grotesk it replaced, 800 read heavier than intended,
+     and 900 closed the counters up entirely.
 
      Lexend carries generous sidebearings of its own, so the +.02em the
      Space Grotesk version needed only strung the letters out; slightly
@@ -597,7 +597,7 @@ body.ready .nav { transform: translateY(0); }
      both share one face, one weight and one tracking value. */
   font-family: var(--font-lockup);
   font-weight: 600;
-  font-size: 26.4px;
+  font-size: 31.68px;
   letter-spacing: -.01em;
   background-image: var(--brand-fixed);
   -webkit-background-clip: text; background-clip: text;
@@ -1207,13 +1207,13 @@ main { position: relative; z-index: 2; }
   margin-bottom: 20px; position: relative;
 }
 /* Same Lexend 600 treatment as the header lockup, at the footer's own
-   28px. The face, weight and tracking come from the same three values
+   33.6px. The face, weight and tracking come from the same three values
    the nav rule sets so the two wordmarks cannot drift apart; only the
    size is local to this one. */
 .footer-logo .logo-text {
   font-family: var(--font-lockup);
   font-weight: 600;
-  font-size: 28px;
+  font-size: 33.6px;
   letter-spacing: -.01em;
 }
 .footer-quote {
@@ -1331,7 +1331,7 @@ main { position: relative; z-index: 2; }
   .nav-logo { gap: 8px; }
   .nav-logo .logo-icon { width: 32px; height: 32px; }
   /* +20% over the 18px this ran at before, matching the desktop bump */
-  .nav-logo .logo-text { font-size: 21.6px; }
+  .nav-logo .logo-text { font-size: 25.92px; }
   /* The CTA stays - it just drops its label and becomes a round GitHub
      button, so the logo, the CTA and the thread all still fit. Hiding it
      outright left a wide empty pill and removed something the site is
