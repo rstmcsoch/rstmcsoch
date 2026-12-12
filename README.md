@@ -1,16 +1,16 @@
 <div align="center">
 
-  <img src="https://raw.githubusercontent.com/rstmcsoch/rstmcsoch/fd82d5508e5414005415939bcf09b61590843f98/assets/profile-banner-light-v2.svg#gh-light-mode-only" width="100%" alt="Rustam Chaturvedi, development, AI agents and automation, warm light theme" />
-  <img src="https://raw.githubusercontent.com/rstmcsoch/rstmcsoch/fd82d5508e5414005415939bcf09b61590843f98/assets/profile-banner-dark-v2.svg#gh-dark-mode-only" width="100%" alt="Rustam Chaturvedi, development, AI agents and automation, warm dark theme" />
+  <img src="https://raw.githubusercontent.com/rstmcsoch/rstmcsoch/main/assets/profile-banner-dark-v2.svg#gh-dark-mode-only" width="100%" alt="Rustam Chaturvedi, Founder and CEO of DYPOL LABS" />
+  <img src="https://raw.githubusercontent.com/rstmcsoch/rstmcsoch/main/assets/profile-banner-light-v2.svg#gh-light-mode-only" width="100%" alt="Rustam Chaturvedi, Founder and CEO of DYPOL LABS" />
 
   <br/>
 
-  <a href="https://github.com/rstmcsoch">
-    <img src="https://raw.githubusercontent.com/rstmcsoch/rstmcsoch/main/assets/pill-profile.svg" alt="Open GitHub profile" />
+  <a href="https://rstmc.vercel.app/">
+    <img src="https://img.shields.io/badge/Portfolio-rstmc.vercel.app-FF7A18?style=for-the-badge&logo=vercel&logoColor=white" alt="Open my portfolio website" />
   </a>
   &nbsp;&nbsp;
-  <a href="https://github.com/rstmcsoch?tab=repositories">
-    <img src="https://raw.githubusercontent.com/rstmcsoch/rstmcsoch/main/assets/pill-projects.svg" alt="Explore public repositories" />
+  <a href="https://github.com/rstmcsoch">
+    <img src="https://img.shields.io/badge/GitHub-@rstmcsoch-8B5CF6?style=for-the-badge&logo=github&logoColor=white" alt="Open GitHub profile" />
   </a>
 
   <br/><br/>
@@ -25,18 +25,27 @@
 
 ## 👋 About Me
 
-Hey! I'm **Rustam Chaturvedi** — a curious developer exploring how the web, applications, AI agents, and automation can work together to solve real problems.
+Hey! I'm **Rustam Chaturvedi** — a developer from Pimpri, Maharashtra, India, and the **Founder & CEO of [DYPOL LABS](https://rstmc.vercel.app/#labs)**.
 
-I'm building my skills step by step, learning by experimenting, and turning ideas into projects as I grow.
+I build small, focused products that solve everyday problems — no ads, no trackers, just useful software. My curiosity lives at the intersection of the web, applications, AI agents and automation.
 
-- 🌐 **Web development:** learning the building blocks of the web
-- 📱 **Application development:** exploring how useful apps are designed and built
-- 🤖 **AI & agents:** curious about intelligent tools and agent-based workflows
-- ⚡ **Automation:** interested in reducing repetitive work with technology
-- 🌱 **Current learning focus:** HTML, CSS, and JavaScript
-- 🎯 **Goal:** keep learning and publish practical projects along the way
+- 🌐 **Web development:** building fast, beautiful interfaces with HTML, CSS and JavaScript
+- 📱 **Application development:** designing practical apps that are easy to use
+- 🤖 **AI & agents:** exploring intelligent tools and agent-based workflows
+- ⚡ **Automation:** reducing repetitive work with technology
+- 🌱 **Current learning focus:** JavaScript, APIs and AI-powered workflows
+- 🎯 **Goal:** keep shipping useful products and improving a little every day
 
 > ✨ *Stay curious. Build consistently. Improve a little every day.*
+
+## 🏢 DYPOL LABS
+
+**DYPOL LABS** is my independent product studio. Under it, I design and ship tools for students and tech-curious readers — software that is private, fast and genuinely useful.
+
+| Product | What it is | Link |
+|---|---|---|
+| ✎ **Stracker** | A digital study notebook for JEE, NEET, MHT-CET, boards & more — plan, test, analyse, revise, repeat. | [dypol-stracker.vercel.app](https://dypol-stracker.vercel.app/) |
+| ❚❚ **DYPOLBLOG** | A tech publication covering AI tools, big tech, chips & gaming, smartphones and more — fresh stories daily. | [blog.dypol.workers.dev](https://blog.dypol.workers.dev/) |
 
 ## 🧰 Tech Stack I'm Learning
 
@@ -50,24 +59,11 @@ I'm building my skills step by step, learning by experimenting, and turning idea
 |---|---|
 | **HTML** | Structuring clear, accessible web pages |
 | **CSS** | Styling, responsive layouts, and visual design |
-| **JavaScript** | Learning programming fundamentals and adding interactivity |
-
-## 🧭 Areas I'm Exploring
-
-<div align="center">
-
-  <img src="https://img.shields.io/badge/Web_Development-Explore?style=flat&amp;color=C2410C&amp;labelColor=292524&amp;logo=googlechrome&amp;logoColor=white" alt="Web development" />
-  <img src="https://img.shields.io/badge/Application_Development-Explore?style=flat&amp;color=B45309&amp;labelColor=292524&amp;logo=code&amp;logoColor=white" alt="Application development" />
-  <img src="https://img.shields.io/badge/AI_Agents-Explore?style=flat&amp;color=92400E&amp;labelColor=292524&amp;logo=openai&amp;logoColor=white" alt="AI agents" />
-  <img src="https://img.shields.io/badge/Automation-Explore?style=flat&amp;color=A16207&amp;labelColor=292524&amp;logo=dependabot&amp;logoColor=white" alt="Automation" />
-
-</div>
-
-I'm especially interested in how these areas can connect: for example, web interfaces that use AI-powered services, or small automations that make everyday tasks easier. These are areas I'm exploring, not claims of expertise.
+| **JavaScript** | Programming fundamentals and adding interactivity |
 
 ## 🚀 Explore My Work
 
-I'm using GitHub to document my learning and share projects as they develop. Rather than listing example projects that aren't mine, you can browse my actual public repositories here:
+I'm using GitHub to document my learning and share projects as they develop. You can browse my actual public repositories here:
 
 <div align="center">
 
@@ -108,7 +104,7 @@ I'm using GitHub to document my learning and share projects as they develop. Rat
 
 ## 🤝 Connect
 
-I'm happy to learn from other developers, exchange ideas, and collaborate on beginner-friendly projects.
+One handle, every platform — **@rstmcsoch**. I'm happy to learn from other developers, exchange ideas, and collaborate on beginner-friendly projects.
 
 <div align="center">
 

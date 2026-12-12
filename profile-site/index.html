@@ -4,117 +4,348 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#070b16">
-  <title>Rustam Chaturvedi | Developer Profile</title>
-  <meta name="description" content="Rustam Chaturvedi's profile: web development, application development, AI agents and automation.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23fb923c'/%3E%3Cstop offset='1' stop-color='%23fbbf24'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='14' fill='%23070b16'/%3E%3Cpath d='M11 29V11h5l8 11V11h5v18h-5l-8-11v11z' fill='url(%23g)'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://github-readme-stats.vercel.app">
-  <link rel="preconnect" href="https://skillicons.dev">
+  <meta name="theme-color" content="#07060e">
+  <title>Rustam Chaturvedi — Founder & CEO, DYPOL LABS</title>
+  <meta name="description" content="Rustam Chaturvedi — developer and Founder & CEO of DYPOL LABS. Building Stracker, DYPOLBLOG and exploring web development, AI agents and automation.">
+  <meta property="og:title" content="Rustam Chaturvedi — Founder & CEO, DYPOL LABS">
+  <meta property="og:description" content="Developer exploring web, apps, AI agents and automation. Founder & CEO of DYPOL LABS — home of Stracker and DYPOLBLOG.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23ff7a18'/%3E%3Cstop offset='.5' stop-color='%23ffb020'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='14' fill='%2307060e'/%3E%3Cpath d='M11 29V11h5l8 11V11h5v18h-5l-8-11v11z' fill='url(%23g)'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="ambient" aria-hidden="true"></div>
-  <header class="topbar">
-    <a class="wordmark" href="#top" aria-label="Rustam Chaturvedi home"><span class="mark">R</span><span>rustam<span class="wordmark-dot">.</span></span></a>
-    <nav class="topnav" aria-label="Main navigation">
+
+  <!-- ══════════ OPENING / PRELOADER ══════════ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <img class="preloader-logo" src="./assets/logo-clean.png" alt="" width="220" height="73">
+      <div class="preloader-bar"><span id="preloaderFill"></span></div>
+      <p class="preloader-text" id="preloaderText">warming up the lamp…</p>
+    </div>
+  </div>
+
+  <!-- ══════════ ATMOSPHERE LAYERS ══════════ -->
+  <div class="aurora" aria-hidden="true">
+    <div class="orb orb-orange" data-parallax="0.10"></div>
+    <div class="orb orb-purple" data-parallax="-0.14"></div>
+    <div class="orb orb-blue" data-parallax="0.20"></div>
+    <div class="orb orb-amber" data-parallax="-0.08"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="light-sweep" id="lightSweep" aria-hidden="true"></div>
+
+  <!-- ══════════ LAMP PULL-THREAD THEME SWITCH ══════════ -->
+  <button class="lamp-toggle" id="lampToggle" type="button" aria-label="Pull the lamp thread to switch between dark and light mode" title="Pull the thread — switch theme">
+    <span class="lamp-glow" aria-hidden="true"></span>
+    <span class="lamp-cord" aria-hidden="true"></span>
+    <svg class="lamp-svg" viewBox="0 0 120 150" aria-hidden="true">
+      <defs>
+        <linearGradient id="shadeGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffd9a0"/>
+          <stop offset="1" stop-color="#ff9a3d"/>
+        </linearGradient>
+        <linearGradient id="stemGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#8b5cf6"/>
+          <stop offset="1" stop-color="#3b82f6"/>
+        </linearGradient>
+      </defs>
+      <!-- shade -->
+      <path class="lamp-shade" d="M28 62 L44 18 Q60 10 76 18 L92 62 Q60 74 28 62 Z" fill="url(#shadeGrad)"/>
+      <ellipse class="lamp-bulb" cx="60" cy="64" rx="26" ry="7" fill="#ffe9c4"/>
+      <!-- stem -->
+      <rect x="56" y="68" width="8" height="52" rx="4" fill="url(#stemGrad)"/>
+      <!-- base -->
+      <ellipse cx="60" cy="126" rx="30" ry="9" fill="url(#stemGrad)"/>
+      <ellipse cx="60" cy="122" rx="22" ry="6" fill="#1b1730"/>
+    </svg>
+    <span class="lamp-thread" aria-hidden="true"><span class="lamp-bead"></span></span>
+    <span class="lamp-hint">pull me</span>
+  </button>
+
+  <!-- ══════════ NAV ══════════ -->
+  <header class="nav" id="nav">
+    <a class="nav-logo" href="#top" aria-label="Rustam Chaturvedi — home">
+      <img src="./assets/logo-clean.png" alt="RSTMC" width="104" height="35">
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
       <a href="#about">About</a>
-      <a href="#stack">Stack</a>
-      <a href="#work">Work</a>
-      <a href="#roadmap">Roadmap</a>
+      <a href="#labs">DYPOL LABS</a>
+      <a href="#products">Products</a>
+      <a href="#skills">Skills</a>
+      <a href="#connect">Connect</a>
     </nav>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme">
-      <span class="toggle-track"><span class="toggle-thumb"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.7"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.7 8.7 0 0 1 8.6 3.8 8.8 8.8 0 1 0 20.2 15.4Z"/></svg></span></span>
-      <span class="toggle-label">Appearance</span>
-    </button>
+    <a class="nav-cta" href="https://github.com/rstmcsoch" target="_blank" rel="noreferrer">GitHub ↗</a>
   </header>
 
-  <main id="top" class="page-shell">
-    <section class="hero section-wrap">
+  <main id="top">
+
+    <!-- ══════════ HERO ══════════ -->
+    <section class="hero">
+      <div class="hero-ghost" aria-hidden="true" data-parallax="-0.12">RSTMC</div>
+
       <div class="hero-copy">
-        <div class="eyebrow"><span class="status-dot"></span> LEARNING · BUILDING · IMPROVING</div>
-        <h1>Hey, I'm <span class="name-gradient">Rustam Chaturvedi.</span></h1>
-        <p class="hero-lede">A curious developer exploring how the web, applications, AI agents, and automation can work together to solve real problems.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="https://github.com/rstmcsoch" target="_blank" rel="noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
-          <a class="button button-secondary" href="https://github.com/rstmcsoch?tab=repositories" target="_blank" rel="noreferrer">Explore repositories <span aria-hidden="true">↗</span></a>
+        <p class="eyebrow reveal"><span class="status-dot"></span> Founder &amp; CEO · DYPOL LABS</p>
+        <h1 class="reveal">Hey, I'm<br><span class="name-gradient">Rustam Chaturvedi</span></h1>
+        <p class="hero-role reveal">Developer crafting web experiences, AI agents &amp; automations — and building products people actually use.</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#products">Explore my work <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href="#connect">Connect with me</a>
         </div>
-        <div class="hero-tags"><span>Web development</span><span>AI agents</span><span>Automation</span></div>
-      </div>
-      <div class="hero-orbit" aria-hidden="true">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="orbit-core"><span>R</span></div><i class="orbit-point point-one"></i><i class="orbit-point point-two"></i><i class="orbit-point point-three"></i>
-      </div>
-    </section>
-
-    <section id="about" class="content-section">
-      <div class="section-heading"><span class="section-index">01</span><div><p class="kicker">A LITTLE INTRO</p><h2>About me</h2></div></div>
-      <div class="section-body">
-        <p class="body-lede">I'm building my skills step by step, learning by experimenting, and turning ideas into projects as I grow.</p>
-        <div class="interest-grid">
-          <article class="interest-item"><span class="interest-icon">⌘</span><div><h3>Web development</h3><p>Learning the building blocks of the web and how to turn ideas into useful interfaces.</p></div></article>
-          <article class="interest-item"><span class="interest-icon">▣</span><div><h3>Application development</h3><p>Exploring how practical apps are designed, built, and made easier to use.</p></div></article>
-          <article class="interest-item"><span class="interest-icon">✳</span><div><h3>AI & agents</h3><p>Curious about intelligent tools and agent-based workflows.</p></div></article>
-          <article class="interest-item"><span class="interest-icon">↗</span><div><h3>Automation</h3><p>Interested in reducing repetitive work with technology.</p></div></article>
-        </div>
-        <blockquote><span>“</span> Stay curious. Build consistently. Improve a little every day.</blockquote>
-      </div>
-    </section>
-
-    <section id="stack" class="content-section">
-      <div class="section-heading"><span class="section-index">02</span><div><p class="kicker">CURRENTLY LEARNING</p><h2>Tech stack</h2></div></div>
-      <div class="section-body">
-        <div class="skills-strip">
-          <img src="https://skillicons.dev/icons?i=html,css,js" alt="HTML, CSS and JavaScript icons" width="168" height="56" loading="lazy">
-          <span class="learning-label"><span class="status-dot"></span> Learning the fundamentals</span>
-        </div>
-        <div class="focus-list">
-          <div class="focus-row"><span class="focus-name"><b class="language-dot html-dot"></b> HTML</span><span>Structuring clear, accessible web pages</span><span class="focus-stage">FOUNDATIONS</span></div>
-          <div class="focus-row"><span class="focus-name"><b class="language-dot css-dot"></b> CSS</span><span>Styling, responsive layouts, and visual design</span><span class="focus-stage">IN PROGRESS</span></div>
-          <div class="focus-row"><span class="focus-name"><b class="language-dot js-dot"></b> JavaScript</span><span>Programming fundamentals and interactivity</span><span class="focus-stage">IN PROGRESS</span></div>
+        <div class="hero-socials reveal" aria-label="Social links">
+          <a href="https://github.com/rstmcsoch" target="_blank" rel="noreferrer" aria-label="GitHub @rstmcsoch"><svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.98.36 1.99.36 4.01v2.97c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
+          <a href="https://x.com/rstmcsoch" target="_blank" rel="noreferrer" aria-label="X @rstmcsoch"><svg viewBox="0 0 24 24"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41Z"/></svg></a>
+          <a href="https://instagram.com/rstmcsoch" target="_blank" rel="noreferrer" aria-label="Instagram @rstmcsoch"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16ZM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0Zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84Zm0 10.15A4 4 0 1 1 16 12a4 4 0 0 1-4 3.99Zm6.41-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44Z"/></svg></a>
+          <a href="https://youtube.com/@rstmcsoch" target="_blank" rel="noreferrer" aria-label="YouTube @rstmcsoch"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg></a>
+          <a href="https://linkedin.com/in/rstmcsoch" target="_blank" rel="noreferrer" aria-label="LinkedIn @rstmcsoch"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45Z"/></svg></a>
+          <a href="https://reddit.com/user/rstmcsoch" target="_blank" rel="noreferrer" aria-label="Reddit u/rstmcsoch"><svg viewBox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0Zm5.01 4.74c.69 0 1.25.56 1.25 1.25s-.56 1.25-1.25 1.25-1.25-.56-1.25-1.25.56-1.25 1.25-1.25ZM12 7.5c-2.9 0-5.5.9-7.4 2.4-.3-.4-.9-.7-1.5-.7-.7 0-1.3.6-1.3 1.3 0 .5.3.9.7 1.1-.1.4-.1.8-.1 1.2 0 3.6 4.7 6.5 10.6 6.5s10.6-2.9 10.6-6.5c0-.4 0-.8-.1-1.2.4-.2.7-.6.7-1.1 0-.7-.6-1.3-1.3-1.3-.6 0-1.2.3-1.5.7-1.9-1.5-4.5-2.4-7.4-2.4Zm-4.9 6.6c-.7 0-1.2-.6-1.2-1.3s.5-1.3 1.2-1.3 1.2.6 1.2 1.3-.5 1.3-1.2 1.3Zm9.8 0c-.7 0-1.2-.6-1.2-1.3s.5-1.3 1.2-1.3 1.2.6 1.2 1.3-.5 1.3-1.2 1.3Z"/></svg></a>
         </div>
       </div>
+
+      <div class="hero-visual">
+        <div class="avatar-wrap" data-depth="14">
+          <div class="avatar-ring" aria-hidden="true"></div>
+          <img class="avatar-img avatar-dark" src="./assets/avatar-black.png" alt="Rustam Chaturvedi avatar" width="340" height="340">
+          <img class="avatar-img avatar-light" src="./assets/avatar-orange.png" alt="Rustam Chaturvedi avatar" width="340" height="340">
+          <div class="avatar-badge" aria-hidden="true">Founder &amp; CEO</div>
+        </div>
+        <span class="chip chip-1" data-depth="34">Web Development</span>
+        <span class="chip chip-2" data-depth="26">AI Agents</span>
+        <span class="chip chip-3" data-depth="42">Automation</span>
+        <span class="chip chip-4" data-depth="20">App Development</span>
+      </div>
+
+      <a class="scroll-hint" href="#about" aria-label="Scroll down">
+        <span class="scroll-hint-dot"></span>
+        scroll
+      </a>
     </section>
 
-    <section id="work" class="content-section">
-      <div class="section-heading"><span class="section-index">03</span><div><p class="kicker">AREAS I'M EXPLORING</p><h2>Explore my work</h2></div></div>
-      <div class="section-body">
-        <p class="body-lede">I'm using GitHub to document my learning and share projects as they develop. These are areas I'm exploring, not claims of expertise.</p>
-        <div class="topic-pills"><span>Web development</span><span>Application development</span><span>AI agents</span><span>Automation</span></div>
-        <p class="body-copy">I'm especially interested in how these areas connect: web interfaces that use AI-powered services, or small automations that make everyday tasks easier.</p>
-        <a class="button button-primary" href="https://github.com/rstmcsoch?tab=repositories" target="_blank" rel="noreferrer">Browse public repositories <span aria-hidden="true">↗</span></a>
+    <!-- ══════════ MARQUEE ══════════ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Web Development ✳ AI Agents ✳ Automation ✳ App Development ✳ DYPOL LABS ✳ Stracker ✳ DYPOLBLOG ✳ </span>
+        <span>Web Development ✳ AI Agents ✳ Automation ✳ App Development ✳ DYPOL LABS ✳ Stracker ✳ DYPOLBLOG ✳ </span>
+      </div>
+    </div>
+
+    <!-- ══════════ ABOUT ══════════ -->
+    <section id="about" class="section">
+      <div class="section-head reveal">
+        <span class="section-index">01</span>
+        <div>
+          <p class="kicker">A little intro</p>
+          <h2>About me</h2>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p class="body-lede">I'm <strong>Rustam Chaturvedi</strong> — a developer from Pimpri, Maharashtra, India, building my skills step by step, learning by experimenting, and turning ideas into real products.</p>
+          <p>As the <strong>Founder &amp; CEO of DYPOL LABS</strong>, I design and ship tools that solve everyday problems — from a study companion for exam aspirants to a tech blog that tracks the AI era. My curiosity lives at the intersection of the web, applications, AI agents and automation.</p>
+          <blockquote class="quote">“ Stay curious. Build consistently. Improve a little every day. ”</blockquote>
+          <div class="about-tags">
+            <span>Based in India</span><span>Building in public</span><span>Always learning</span>
+          </div>
+        </div>
+
+        <div class="about-photos">
+          <figure class="photo-card photo-city reveal" data-parallax="0.10">
+            <img src="./assets/city.jpg" alt="A busy junction in my city with the metro flyover and the pink horse sculpture" loading="lazy">
+            <figcaption>Home turf — Pimpri, Maharashtra</figcaption>
+          </figure>
+          <figure class="photo-card photo-river reveal" data-parallax="-0.14">
+            <img src="./assets/river.jpg" alt="A calm river flowing past the city, monsoon season" loading="lazy">
+            <figcaption>Monsoon mornings by the river</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section class="content-section stats-section">
-      <div class="section-heading"><span class="section-index">04</span><div><p class="kicker">PUBLIC ACTIVITY</p><h2>GitHub stats</h2></div></div>
-      <div class="section-body stats-grid">
-        <img class="stats-img light-stat" src="https://github-readme-stats.vercel.app/api?username=rstmcsoch&show_icons=true&include_all_commits=true&theme=transparent&hide_border=true&bg_color=00000000&title_color=9A3412&text_color=44403C&icon_color=F59E0B" alt="Public GitHub statistics" loading="lazy">
-        <img class="stats-img dark-stat" src="https://github-readme-stats.vercel.app/api?username=rstmcsoch&show_icons=true&include_all_commits=true&theme=transparent&hide_border=true&bg_color=00000000&title_color=FBBF24&text_color=E7E5E4&icon_color=FDBA74" alt="Public GitHub statistics" loading="lazy">
-        <img class="stats-img light-stat" src="https://github-readme-stats.vercel.app/api/top-langs/?username=rstmcsoch&layout=compact&theme=transparent&hide_border=true&bg_color=00000000&title_color=9A3412&text_color=44403C&icon_color=F59E0B" alt="Languages used in public repositories" loading="lazy">
-        <img class="stats-img dark-stat" src="https://github-readme-stats.vercel.app/api/top-langs/?username=rstmcsoch&layout=compact&theme=transparent&hide_border=true&bg_color=00000000&title_color=FBBF24&text_color=E7E5E4&icon_color=FDBA74" alt="Languages used in public repositories" loading="lazy">
+    <!-- ══════════ DYPOL LABS ══════════ -->
+    <section id="labs" class="section">
+      <div class="section-head reveal">
+        <span class="section-index">02</span>
+        <div>
+          <p class="kicker">The company</p>
+          <h2>DYPOL LABS</h2>
+        </div>
       </div>
-      <p class="fine-print">These cards depend on a third-party service and show the public data it can access.</p>
+
+      <div class="labs-card reveal">
+        <div class="labs-glow" aria-hidden="true"></div>
+        <img class="labs-logo" src="./assets/logo-grunge.png" alt="DYPOL LABS" width="260" height="87" loading="lazy">
+        <p class="labs-role"><span class="status-dot"></span> Founder &amp; CEO — Rustam Chaturvedi</p>
+        <p class="labs-copy">DYPOL LABS is my independent product studio. I build small, focused tools for students and tech-curious readers — software that is private, fast and genuinely useful. No ads, no trackers, no noise. Just products that respect your time.</p>
+        <div class="labs-stats">
+          <div class="labs-stat"><b>2</b><span>products live</span></div>
+          <div class="labs-stat"><b>1</b><span>mission: useful software</span></div>
+          <div class="labs-stat"><b>0</b><span>ads or trackers</span></div>
+        </div>
+      </div>
     </section>
 
-    <section id="roadmap" class="content-section">
-      <div class="section-heading"><span class="section-index">05</span><div><p class="kicker">NEXT UP</p><h2>Learning roadmap</h2></div></div>
-      <div class="section-body roadmap">
-        <label><span class="check">✓</span> Strengthen my HTML and CSS foundations</label>
-        <label><span class="check">✓</span> Build interactive projects with JavaScript</label>
-        <label><span class="check">✓</span> Publish useful web and application projects</label>
-        <label><span class="check">✓</span> Learn to work with APIs</label>
-        <label><span class="check">✓</span> Explore AI agents and practical automation workflows</label>
-        <label><span class="check">✓</span> Improve my code through feedback and iteration</label>
-        <label><span class="check">✓</span> Explore beginner-friendly open-source contributions</label>
+    <!-- ══════════ PRODUCTS ══════════ -->
+    <section id="products" class="section">
+      <div class="section-head reveal">
+        <span class="section-index">03</span>
+        <div>
+          <p class="kicker">Under DYPOL LABS</p>
+          <h2>Products I build</h2>
+        </div>
+      </div>
+
+      <div class="product-grid">
+        <!-- Stracker -->
+        <article class="product-card product-stracker reveal">
+          <div class="product-top">
+            <span class="product-icon" aria-hidden="true">✎</span>
+            <span class="product-badge">Study tool</span>
+          </div>
+          <h3>Stracker</h3>
+          <p class="product-tagline">Your exam preparation, organized in one place.</p>
+          <p class="product-copy">A digital study notebook for JEE, NEET, MHT-CET, boards and more. Plan your study, track tests, fix mistakes and know exactly what to revise — with an AI assistant that reads your notebook.</p>
+          <ul class="product-features">
+            <li>Syllabus notebook</li>
+            <li>Test journal</li>
+            <li>Mistake + retry notebook</li>
+            <li>Revision system</li>
+            <li>Focus sessions</li>
+            <li>AI assistant</li>
+          </ul>
+          <a class="btn btn-primary" href="https://dypol-stracker.vercel.app/" target="_blank" rel="noreferrer">Open Stracker <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <!-- DYPOLBLOG -->
+        <article class="product-card product-blog reveal">
+          <div class="product-top">
+            <span class="product-icon" aria-hidden="true">❚❚</span>
+            <span class="product-badge">Tech blog</span>
+          </div>
+          <h3>DYPOLBLOG</h3>
+          <p class="product-tagline">Tech news, AI tools &amp; big tech — covered daily.</p>
+          <p class="product-copy">A fast, readable tech publication tracking artificial intelligence, big tech, chips &amp; gaming, smartphones and the tools shaping tomorrow — with hundreds of stories and counting.</p>
+          <ul class="product-features">
+            <li>AI &amp; AI tools coverage</li>
+            <li>Big tech &amp; startups</li>
+            <li>Chips, gaming &amp; smartphones</li>
+            <li>Topic-based reading</li>
+            <li>Daily fresh stories</li>
+            <li>Clean, ad-free reading</li>
+          </ul>
+          <a class="btn btn-primary" href="https://blog.dypol.workers.dev/" target="_blank" rel="noreferrer">Read DYPOLBLOG <span aria-hidden="true">↗</span></a>
+        </article>
       </div>
     </section>
 
-    <footer class="footer">
-      <div><p class="kicker">LET'S CONNECT</p><h2>Keep learning. Keep building.</h2><p>Happy to learn from other developers, exchange ideas, and collaborate on beginner-friendly projects.</p></div>
-      <a class="button button-primary" href="https://github.com/rstmcsoch" target="_blank" rel="noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
-      <div class="footer-bottom"><span>© <span id="year"></span> Rustam Chaturvedi</span><span>Made with curiosity <b>✳</b></span></div>
-    </footer>
+    <!-- ══════════ SKILLS ══════════ -->
+    <section id="skills" class="section">
+      <div class="section-head reveal">
+        <span class="section-index">04</span>
+        <div>
+          <p class="kicker">What I do</p>
+          <h2>Areas of focus</h2>
+        </div>
+      </div>
+
+      <div class="skill-grid">
+        <article class="skill-card reveal">
+          <span class="skill-icon" aria-hidden="true">⌘</span>
+          <h3>Web Development</h3>
+          <p>Building fast, beautiful interfaces with HTML, CSS and JavaScript — the foundation of everything I ship.</p>
+          <span class="skill-level">Core craft</span>
+        </article>
+        <article class="skill-card reveal">
+          <span class="skill-icon" aria-hidden="true">▣</span>
+          <h3>App Development</h3>
+          <p>Designing practical applications that are easy to use and genuinely solve problems.</p>
+          <span class="skill-level">In progress</span>
+        </article>
+        <article class="skill-card reveal">
+          <span class="skill-icon" aria-hidden="true">✳</span>
+          <h3>AI &amp; Agents</h3>
+          <p>Exploring intelligent tools and agent-based workflows that make software smarter.</p>
+          <span class="skill-level">Exploring</span>
+        </article>
+        <article class="skill-card reveal">
+          <span class="skill-icon" aria-hidden="true">↗</span>
+          <h3>Automation</h3>
+          <p>Reducing repetitive work with technology — small automations, big time savings.</p>
+          <span class="skill-level">Exploring</span>
+        </article>
+      </div>
+
+      <div class="stack-strip reveal">
+        <span class="stack-label">Currently learning</span>
+        <span class="stack-pill"><b class="dot dot-html"></b>HTML</span>
+        <span class="stack-pill"><b class="dot dot-css"></b>CSS</span>
+        <span class="stack-pill"><b class="dot dot-js"></b>JavaScript</span>
+        <span class="stack-pill"><b class="dot dot-api"></b>APIs</span>
+      </div>
+    </section>
+
+    <!-- ══════════ CONNECT ══════════ -->
+    <section id="connect" class="section">
+      <div class="section-head reveal">
+        <span class="section-index">05</span>
+        <div>
+          <p class="kicker">Let's connect</p>
+          <h2>Find me everywhere</h2>
+        </div>
+      </div>
+
+      <p class="connect-copy reveal">One handle, every platform — <strong>@rstmcsoch</strong>. Follow the journey, exchange ideas, or collaborate on beginner-friendly projects.</p>
+
+      <div class="social-grid">
+        <a class="social-card reveal" href="https://github.com/rstmcsoch" target="_blank" rel="noreferrer">
+          <span class="social-icon"><svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.98.36 1.99.36 4.01v2.97c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></span>
+          <span class="social-name">GitHub</span>
+          <span class="social-handle">@rstmcsoch</span>
+        </a>
+        <a class="social-card reveal" href="https://x.com/rstmcsoch" target="_blank" rel="noreferrer">
+          <span class="social-icon"><svg viewBox="0 0 24 24"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41Z"/></svg></span>
+          <span class="social-name">X</span>
+          <span class="social-handle">@rstmcsoch</span>
+        </a>
+        <a class="social-card reveal" href="https://instagram.com/rstmcsoch" target="_blank" rel="noreferrer">
+          <span class="social-icon"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16ZM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0Zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84Zm0 10.15A4 4 0 1 1 16 12a4 4 0 0 1-4 3.99Zm6.41-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44Z"/></svg></span>
+          <span class="social-name">Instagram</span>
+          <span class="social-handle">@rstmcsoch</span>
+        </a>
+        <a class="social-card reveal" href="https://youtube.com/@rstmcsoch" target="_blank" rel="noreferrer">
+          <span class="social-icon"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg></span>
+          <span class="social-name">YouTube</span>
+          <span class="social-handle">@rstmcsoch</span>
+        </a>
+        <a class="social-card reveal" href="https://linkedin.com/in/rstmcsoch" target="_blank" rel="noreferrer">
+          <span class="social-icon"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45Z"/></svg></span>
+          <span class="social-name">LinkedIn</span>
+          <span class="social-handle">@rstmcsoch</span>
+        </a>
+        <a class="social-card reveal" href="https://reddit.com/user/rstmcsoch" target="_blank" rel="noreferrer">
+          <span class="social-icon"><svg viewBox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0Zm5.01 4.74c.69 0 1.25.56 1.25 1.25s-.56 1.25-1.25 1.25-1.25-.56-1.25-1.25.56-1.25 1.25-1.25ZM12 7.5c-2.9 0-5.5.9-7.4 2.4-.3-.4-.9-.7-1.5-.7-.7 0-1.3.6-1.3 1.3 0 .5.3.9.7 1.1-.1.4-.1.8-.1 1.2 0 3.6 4.7 6.5 10.6 6.5s10.6-2.9 10.6-6.5c0-.4 0-.8-.1-1.2.4-.2.7-.6.7-1.1 0-.7-.6-1.3-1.3-1.3-.6 0-1.2.3-1.5.7-1.9-1.5-4.5-2.4-7.4-2.4Zm-4.9 6.6c-.7 0-1.2-.6-1.2-1.3s.5-1.3 1.2-1.3 1.2.6 1.2 1.3-.5 1.3-1.2 1.3Zm9.8 0c-.7 0-1.2-.6-1.2-1.3s.5-1.3 1.2-1.3 1.2.6 1.2 1.3-.5 1.3-1.2 1.3Z"/></svg></span>
+          <span class="social-name">Reddit</span>
+          <span class="social-handle">u/rstmcsoch</span>
+        </a>
+      </div>
+    </section>
   </main>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="footer">
+    <div class="footer-inner reveal">
+      <img class="footer-logo" src="./assets/logo-grunge.png" alt="RSTMC" width="200" height="67" loading="lazy">
+      <p class="footer-quote">Keep learning · Keep building · Keep exploring</p>
+      <a class="btn btn-primary" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Rustam Chaturvedi · Founder &amp; CEO, DYPOL LABS</span>
+        <span>Made with curiosity <b>✳</b></span>
+      </div>
+    </div>
+  </footer>
+
   <script src="./script.js"></script>
 </body>
 </html>
