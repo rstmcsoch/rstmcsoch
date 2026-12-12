@@ -92,6 +92,7 @@
   <!-- Brand face: only 8KB, and its metrics differ enough from the
        fallback that a late swap visibly reflows the DYPOL LABS wordmark.
        Preloading keeps that reflow from ever appearing. -->
+  <link rel="preload" href="./assets/fonts/lexend-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/viga-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -333,8 +334,8 @@
       <div class="hero-visual">
         <div class="avatar-wrap" data-depth="14">
           <div class="avatar-ring" aria-hidden="true"></div>
-          <img class="avatar-img avatar-dark" src="./assets/avatar-black.png" alt="Rustam Chaturvedi avatar" width="340" height="340">
-          <img class="avatar-img avatar-light" src="./assets/avatar-orange.png" alt="Rustam Chaturvedi avatar" width="340" height="340">
+          <img class="avatar-img avatar-dark" src="./assets/avatar-black.png" alt="Rustam Chaturvedi avatar" width="340" height="340" fetchpriority="high" decoding="async">
+          <img class="avatar-img avatar-light" src="./assets/avatar-orange.png" alt="Rustam Chaturvedi avatar" width="340" height="340" decoding="async">
           <div class="avatar-badge" aria-hidden="true">Founder &amp; CEO</div>
         </div>
         <span class="chip chip-1" data-depth="34">Web Development</span>
@@ -387,11 +388,11 @@
 
         <div class="about-photos">
           <figure class="photo-card photo-city reveal" data-parallax="0.10">
-            <img src="./assets/city.jpg" alt="A busy junction in my city with the metro flyover and the pink horse sculpture" loading="lazy">
+            <img src="./assets/city.jpg" alt="A busy junction in my city with the metro flyover and the pink horse sculpture" width="1600" height="900" loading="lazy" decoding="async">
             <figcaption>Home - Pune</figcaption>
           </figure>
           <figure class="photo-card photo-river reveal" data-parallax="-0.14">
-            <img src="./assets/river.jpg" alt="A calm river flowing past the city, monsoon season" loading="lazy">
+            <img src="./assets/river.jpg" alt="A calm river flowing past the city, monsoon season" width="1600" height="900" loading="lazy" decoding="async">
             <figcaption>Monsoon mornings by the river</figcaption>
           </figure>
         </div>
@@ -411,7 +412,7 @@
       <div class="labs-card reveal">
         <div class="labs-glow" aria-hidden="true"></div>
         <div class="labs-logo">
-          <img class="logo-icon logo-icon-xl" src="./assets/icon-dypol.webp" alt="DYPOL LABS logo" width="76" height="76" loading="lazy">
+          <img class="logo-icon logo-icon-xl" src="./assets/icon-dypol.webp" alt="DYPOL LABS logo" width="76" height="76" loading="lazy" decoding="async">
           <span class="labs-logo-text">DYPOL LABS</span>
         </div>
         <p class="labs-role"><span class="status-dot"></span> Founder &amp; CEO — Rustam Chaturvedi</p>
@@ -438,7 +439,7 @@
         <!-- Stracker -->
         <article class="product-card product-stracker reveal">
           <div class="product-top">
-            <img class="product-icon" src="./assets/icon-stracker.webp" alt="Stracker app icon" width="58" height="58" loading="lazy">
+            <img class="product-icon" src="./assets/icon-stracker.webp" alt="Stracker app icon" width="58" height="58" loading="lazy" decoding="async">
             <span class="product-badge">Study tool</span>
           </div>
           <h3>Stracker</h3>
@@ -458,7 +459,7 @@
         <!-- DYPOLBLOG -->
         <article class="product-card product-blog reveal">
           <div class="product-top">
-            <img class="product-icon" src="./assets/icon-blog.webp" alt="DYPOLBLOG logo" width="58" height="58" loading="lazy">
+            <img class="product-icon" src="./assets/icon-blog.webp" alt="DYPOLBLOG logo" width="58" height="58" loading="lazy" decoding="async">
             <span class="product-badge">Tech blog</span>
           </div>
           <h3>DYPOLBLOG</h3>
@@ -586,7 +587,7 @@
   <footer class="footer">
     <div class="footer-inner reveal">
       <div class="footer-logo">
-        <img class="logo-icon logo-icon-lg" src="./assets/icon-rstmc.webp" alt="" width="48" height="48" loading="lazy">
+        <img class="logo-icon logo-icon-lg" src="./assets/icon-rstmc.webp" alt="" width="48" height="48" loading="lazy" decoding="async">
         <span class="logo-text">RSTMC</span>
       </div>
       <p class="footer-quote">Keep learning · Keep building · Keep exploring</p>
@@ -633,6 +634,6 @@
     </div>
   </footer>
 
-  <script src="./script.js"></script>
+  <script src="./script.js" defer></script>
 </body>
 </html>

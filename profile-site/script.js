@@ -145,7 +145,7 @@
     (function tick(now) {
       const p = Math.min(1, (now - start) / DURATION);
       const pct = Math.round(p * 100);
-      if (fill) fill.style.width = pct + "%";
+      if (fill) fill.style.transform = `scaleX(${p.toFixed(3)})`;
       steps.forEach(([at, label]) => {
         if (pct >= at && lastStep < at) {
           lastStep = at;
@@ -223,15 +223,18 @@
     window.addEventListener("resize", cacheBases);
     window.addEventListener("load", cacheBases);
 
+    const hasFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     let tx = 0, ty = 0, mx = 0, my = 0;
-    window.addEventListener(
-      "mousemove",
-      (e) => {
-        tx = e.clientX / window.innerWidth - 0.5;
-        ty = e.clientY / window.innerHeight - 0.5;
-      },
-      { passive: true }
-    );
+    if (hasFinePointer) {
+      window.addEventListener(
+        "mousemove",
+        (e) => {
+          tx = e.clientX / window.innerWidth - 0.5;
+          ty = e.clientY / window.innerHeight - 0.5;
+        },
+        { passive: true }
+      );
+    }
 
     let ticking = false;
     function frame() {
@@ -277,7 +280,7 @@
       }
     }
     window.addEventListener("scroll", requestFrame, { passive: true });
-    window.addEventListener("mousemove", requestFrame, { passive: true });
+    if (hasFinePointer) window.addEventListener("mousemove", requestFrame, { passive: true });
     requestFrame();
   }
 
