@@ -58,10 +58,14 @@
     const readBaseH = () =>
       parseFloat(getComputedStyle(line).height) || 62;
 
+    /* transform, not the `translate` longhand: `translate` is Chrome 104+
+       / Safari 14.1+, so on older engines the bead simply did not follow
+       the cord while it was being pulled. transform is universal. The
+       -50% keeps the bead centred on the cord. */
     const setPull = (dy) => {
       pull = Math.max(0, Math.min(MAX_PULL, dy));
       line.style.height = baseH + pull + "px";
-      bead.style.translate = `-50% ${pull}px`;
+      bead.style.transform = `translate(-50%, ${pull}px)`;
     };
 
     /* Snap the cord back to rest with no animation whatsoever.
@@ -73,7 +77,7 @@
     const snapBack = () => {
       pull = 0;
       line.style.height = "";
-      bead.style.translate = "";
+      bead.style.transform = "";
     };
 
     thread.addEventListener("pointerdown", (e) => {
