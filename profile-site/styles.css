@@ -980,7 +980,26 @@ main { position: relative; z-index: 1; }
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
   font-size: 13px; color: var(--text-faint); position: relative;
 }
-.footer-bottom b { color: var(--accent-text); }
+/* The flag replaces the ✳ that used to sit here. Sized in em so it
+   tracks the 13px footer text, and nudged down so the tricolour sits on
+   the baseline rather than floating above the sentence. inline-block
+   keeps it from contributing line-box height, so the footer row does not
+   grow. */
+/* 4:3, matching the asset's viewBox. Sized in em so it tracks the 13px
+   footer text and keeps the tricolour sitting on the baseline instead of
+   floating above the sentence. */
+.flag-in {
+  display: inline-block;
+  width: 1.16em; height: .87em;
+  vertical-align: -.12em;
+  margin-left: .34em;
+  /* the asset is a hard rectangle; a small radius keeps it in family with
+     the round-everything language without clipping the chakra */
+  border-radius: 2px;
+  /* hairline edge: the white band would otherwise dissolve into the light
+     theme's near-white footer card */
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .12);
+}
 
 /* ── Responsive ─────────────────────────────────────────── */
 @media (max-width: 1024px) {
