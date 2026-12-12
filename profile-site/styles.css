@@ -100,6 +100,9 @@
   /* slightly denser when compacted so it still reads over content */
   --nav-bg-compact: rgba(7, 6, 14, .72);
   --chip-bg: rgba(20, 16, 38, .72);
+  /* the footer mandala: bright enough to read against the card, warm
+     enough to sit with the rest of the palette */
+  --mandala-tint: linear-gradient(150deg, #ffd79a 0%, #ffb020 46%, #ff7a18 100%);
   --shadow: 0 30px 80px -20px rgba(0, 0, 0, .65);
   --grain-opacity: .085;
   color-scheme: dark;
@@ -122,6 +125,8 @@
   --nav-bg: rgba(255, 247, 236, .6);
   --nav-bg-compact: rgba(255, 247, 236, .82);
   --chip-bg: rgba(255, 255, 255, .78);
+  /* deeper on cream, or the mark disappears into the card */
+  --mandala-tint: linear-gradient(150deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
   --shadow: 0 30px 70px -24px rgba(120, 70, 10, .28);
   --grain-opacity: .06;
   color-scheme: light;
@@ -1229,6 +1234,66 @@ main { position: relative; z-index: 2; }
     rgba(139, 92, 246, 0) 78%);
   pointer-events: none;
 }
+/* ── Footer mandala ────────────────────────────────────────
+   The rotating flower from the GitHub profile banner, turning slowly in
+   the footer card. Sized off the container, not the viewport, so it can
+   never grow wider than the card it lives in:
+
+     width: min(54%, 460px)   - half the card at most, capped
+     aspect-ratio: 1          - stays circular at any width
+     right/bottom: 0          - anchored to the corner, so as it shrinks
+                                it tucks into the corner rather than
+                                drifting into the middle of the text
+
+   It is aria-hidden and pointer-events:none: decoration that can neither
+   be read out nor clicked.
+
+   The ring is a hairline of the same brand ramp the header wordmark uses,
+   at low opacity - it reads as a watermark, not as a second logo, which
+   matters because the RSTMC wordmark is directly above it. */
+.footer-mandala {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(46%, 400px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  z-index: 0;
+
+  /* A mask, not an <img>. An SVG loaded through <img> is a sealed
+     document - it cannot see the page's currentColor or CSS variables,
+     so the mark would be stuck at one baked-in grey in both themes. As a
+     mask the SVG only supplies the alpha shape, and the fill comes from
+     this element's own background, which reads the theme. */
+  -webkit-mask-image: url("./assets/mandala.svg");
+  mask-image: url("./assets/mandala.svg");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  background: var(--mandala-tint);
+
+  opacity: .22;
+  /* Tucked into the corner: most of the flower shows, the outer petals run
+     off the card edge the way they run off the banner. */
+  transform: translate(24%, 22%);
+}
+@keyframes mandala-turn {
+  from { transform: translate(24%, 22%) rotate(0deg); }
+  to   { transform: translate(24%, 22%) rotate(360deg); }
+}
+.footer-mandala { animation: mandala-turn 64s linear infinite; }
+
+/* Respect the OS setting: the flower stays, the motion stops. */
+@media (prefers-reduced-motion: reduce) {
+  .footer-mandala { animation: none; transform: translate(24%, 22%); }
+}
+
+/* Everything that is text or an interactive control sits above the
+   decorative mandala layer. Without this the mark paints over
+   "Made with curiosity" in the bottom-right corner. */
+.footer-inner > :not(.footer-mandala) { position: relative; z-index: 1; }
+
 .footer-logo {
   display: inline-flex; align-items: center; gap: 12px;
   margin-bottom: 20px; position: relative;

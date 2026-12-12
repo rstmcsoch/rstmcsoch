@@ -571,6 +571,16 @@
   <!-- ══════════ FOOTER ══════════ -->
   <footer class="footer">
     <div class="footer-inner reveal">
+      <!-- The rotating geometric flower, lifted from the profile-banner
+           SVG in docs/profile-assets/ where it turns behind the banner.
+           It is a separate absolutely-positioned layer rather than a
+           background image because it has to keep turning: an <img> can
+           be animated with a transform, a CSS background cannot.
+
+           aria-hidden: it is decoration. The identical mark is already
+           described by the banner alt text on the GitHub profile, and it
+           carries no information the footer text does not. -->
+      <div class="footer-mandala" aria-hidden="true"></div>
       <div class="footer-logo">
         <img class="logo-icon logo-icon-lg" src="./assets/icon-rstmc.webp" alt="" width="48" height="48" loading="lazy">
         <span class="logo-text">RSTMC</span>
