@@ -691,7 +691,15 @@ main { position: relative; z-index: 2; }
 }
 .hero-ghost {
   position: absolute; top: 8%; left: 50%;
-  transform: translateX(-50%);
+  /* Centring and the parallax offset share ONE transform. They used to be
+     in two places: this rule centred with translateX(-50%), and the
+     parallax engine then wrote `el.style.transform = translate3d(...)`
+     on scroll - which REPLACED the centring rather than adding to it.
+     The word was left pinned at left:50% with nothing pulling it back,
+     so it started dead centre and ran off the right edge (338px wide at
+     375, only the right half on screen). Composing through --par-y keeps
+     the -50% intact; the engine only ever moves the variable. */
+  transform: translateX(-50%) translate3d(0, var(--par-y, 0px), 0);
   font-family: var(--font-display); font-weight: 700;
   /* floor lowered from 120px: on a 375px phone 24vw is only 90px, but the
      old 120px floor overrode it and produced a 450px-wide word, which is

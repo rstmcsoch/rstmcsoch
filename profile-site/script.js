@@ -257,7 +257,15 @@
         const off = val.toFixed(1);
         if (el._ly2 === off) return;
         el._ly2 = off;
-        el.style.transform = `translate3d(0, ${off}px, 0)`;
+        // Elements that also need a transform for POSITIONING (the hero
+        // wordmark is centred with translateX(-50%)) cannot take a
+        // wholesale `style.transform` write - it replaces the centring
+        // instead of adding to it, and the word slides off the right edge.
+        // Those opt into a CSS variable that the stylesheet composes into
+        // its own transform, so the two never fight.
+        const v = el.dataset.parallaxVar;
+        if (v) el.style.setProperty(v, `${off}px`);
+        else el.style.transform = `translate3d(0, ${off}px, 0)`;
       });
 
       ticking = false;
