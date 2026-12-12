@@ -47,7 +47,12 @@
 
   <!-- ══════════ NAV ══════════ -->
   <header class="nav" id="nav">
-    <a class="nav-logo" href="#top" aria-label="Rustam Chaturvedi — home">
+    <!-- href="/" not href="#top": the fragment version only scrolled the
+         current document and left "#top" in the address bar, so after
+         using the footer's Back to top the URL already read /#top and
+         clicking the logo appeared to go to /#top rather than a clean
+         home. "/" is a real navigation to the site root — no hash. -->
+    <a class="nav-logo" href="/" aria-label="Rustam Chaturvedi — home">
       <img class="logo-icon" src="./assets/icon-rstmc.webp" alt="" width="38" height="38" fetchpriority="high">
       <span class="logo-text">RSTMC</span>
     </a>
@@ -337,6 +342,10 @@
         <span class="logo-text">RSTMC</span>
       </div>
       <p class="footer-quote">Keep learning · Keep building · Keep exploring</p>
+      <!-- Kept as a hash link so it still works with JS disabled, but a
+           handler in script.js intercepts it: it scrolls smoothly and
+           strips #top from the address bar. That hash was the thing
+           seeding /#top into the URL for later logo clicks. -->
       <a class="btn btn-primary" href="#top">Back to top <span aria-hidden="true">↑</span></a>
       <div class="footer-bottom">
         <span>© <span id="year"></span> Rustam Chaturvedi · Founder &amp; CEO, DYPOL LABS</span>
