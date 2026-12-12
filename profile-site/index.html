@@ -5,11 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#07060e">
-  <title>Rustam Chaturvedi — Founder & CEO, DYPOL LABS</title>
-  <meta name="description" content="Rustam Chaturvedi — developer and Founder & CEO of DYPOL LABS. Building Stracker, DYPOLBLOG and exploring web development, AI agents and automation.">
-  <meta property="og:title" content="Rustam Chaturvedi — Founder & CEO, DYPOL LABS">
-  <meta property="og:description" content="Developer exploring web, apps, AI agents and automation. Founder & CEO of DYPOL LABS — home of Stracker and DYPOLBLOG.">
+  <!-- ══════════ SEARCH / SOCIAL ══════════
+       The title carries all four ways this site is searched for: the
+       personal name, the RSTMC brand name, the @rstmcsoch handle, and
+       the DYPOL LABS company. Search engines match the query against
+       the <title>, the <h1> and the body text alike, so the variants
+       are spread through the visible page too - see the brand paragraph
+       in About. There is no keyword meta tag here on purpose: Google
+       has ignored <meta name="keywords"> for over a decade and Bing
+       treats it as a spam signal. -->
+  <title>RSTMC — Rustam Chaturvedi (@rstmcsoch) · Founder & CEO, DYPOL LABS</title>
+  <meta name="description" content="RSTMC — Rustam Chaturvedi, also known as rstmc or @rstmcsoch. Developer from Pune, Maharashtra and Founder & CEO of DYPOL LABS, building Stracker and DYPOLBLOG.">
+
+  <!-- Canonical. Also repeated in http-equiv form so the same URL is
+       available to clients that never parse a full document head. -->
+  <link rel="canonical" href="https://rstmc.vercel.app/">
+  <meta http-equiv="canonical" content="https://rstmc.vercel.app/">
+
+  <!-- Aggressive crawler policy. This is a single-page site, so every URL
+       under the domain is the same document; max-image-preview:large lets
+       Google use the full-size portrait in results instead of a thumbnail. -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, notranslate">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="Rustam Chaturvedi">
+
+  <!-- ══════════ OPEN GRAPH ══════════ -->
+  <meta property="og:site_name" content="RSTMC">
+  <meta property="og:title" content="RSTMC — Rustam Chaturvedi (@rstmcsoch) · Founder & CEO, DYPOL LABS">
+  <meta property="og:description" content="Developer from Pune, Maharashtra. Founder & CEO of DYPOL LABS — home of Stracker and DYPOLBLOG. Known online as RSTMC / @rstmcsoch.">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="https://rstmc.vercel.app/">
+  <meta property="og:image" content="https://rstmc.vercel.app/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="RSTMC — Rustam Chaturvedi, Founder and CEO of DYPOL LABS">
+  <meta property="profile:first_name" content="Rustam">
+  <meta property="profile:last_name" content="Chaturvedi">
+  <meta property="profile:username" content="rstmcsoch">
+
+  <!-- ══════════ TWITTER / X ══════════ -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RSTMC — Rustam Chaturvedi (@rstmcsoch)">
+  <meta name="twitter:description" content="Developer from Pune, Maharashtra. Founder & CEO of DYPOL LABS — home of Stracker and DYPOLBLOG.">
+  <meta name="twitter:image" content="https://rstmc.vercel.app/assets/og-image.png">
+  <meta name="twitter:image:alt" content="RSTMC — Rustam Chaturvedi, Founder and CEO of DYPOL LABS">
+  <meta name="twitter:creator" content="@rstmcsoch">
+  <meta name="twitter:site" content="@rstmcsoch">
   <!-- favicon = the header logo mark -->
   <link rel="icon" href="./assets/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16.png">
@@ -17,6 +61,9 @@
   <link rel="icon" type="image/png" sizes="48x48" href="./assets/favicon-48.png">
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon-64.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/favicon-180.png">
+  <!-- Lets Android and Chrome treat the site as installable, and gives the
+       browser tab a proper short name. -->
+  <link rel="manifest" href="./site.webmanifest">
   <!-- Brand face: only 8KB, and its metrics differ enough from the
        fallback that a late swap visibly reflows the DYPOL LABS wordmark.
        Preloading keeps that reflow from ever appearing. -->
@@ -24,6 +71,159 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- ══════════ STRUCTURED DATA ══════════
+       One @graph, one entity each, all cross-referenced by @id: the
+       Person, the RSTMC site, the DYPOL LABS organisation, and a
+       ProfilePage that names the Person as this page's subject. The
+       alternateName arrays on Person and WebSite are what connect the
+       four spellings people actually search - RSTMC, rstmc,
+       RSTMCSOCH/rstmcsoch and Rustam Chaturvedi - to this one page. -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://rstmc.vercel.app/#website",
+      "url": "https://rstmc.vercel.app/",
+      "name": "RSTMC",
+      "alternateName": [
+        "RSTMC",
+        "rstmc",
+        "RSTMCSOCH",
+        "rstmcsoch",
+        "@rstmcsoch",
+        "rstmc.vercel.app"
+      ],
+      "description": "RSTMC is the personal site of Rustam Chaturvedi, a developer from Pune, Maharashtra and Founder & CEO of DYPOL LABS.",
+      "inLanguage": "en-IN",
+      "publisher": {
+        "@id": "https://rstmc.vercel.app/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://rstmc.vercel.app/#person",
+      "name": "Rustam Chaturvedi",
+      "alternateName": [
+        "RSTMC",
+        "rstmc",
+        "RSTMCSOCH",
+        "rstmcsoch",
+        "@rstmcsoch",
+        "Rustam"
+      ],
+      "givenName": "Rustam",
+      "familyName": "Chaturvedi",
+      "url": "https://rstmc.vercel.app/",
+      "mainEntityOfPage": {
+        "@id": "https://rstmc.vercel.app/#website"
+      },
+      "jobTitle": "Founder & CEO",
+      "description": "Rustam Chaturvedi (RSTMC) is a developer from Pune, Maharashtra, India. He builds web experiences, AI agents and automations, and is the Founder & CEO of DYPOL LABS.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://rstmc.vercel.app/assets/avatar-orange.png",
+        "width": 1024,
+        "height": 1024
+      },
+      "logo": "https://rstmc.vercel.app/assets/favicon-180.png",
+      "worksFor": {
+        "@id": "https://rstmc.vercel.app/#organization"
+      },
+      "founder": {
+        "@id": "https://rstmc.vercel.app/#organization"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Pune",
+        "addressRegion": "Maharashtra",
+        "addressCountry": "IN"
+      },
+      "nationality": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "knowsAbout": [
+        "Web development",
+        "AI agents",
+        "Automation",
+        "JavaScript",
+        "HTML and CSS",
+        "Product design",
+        "Building in public"
+      ],
+      "knowsLanguage": [
+        "en",
+        "hi",
+        "mr"
+      ],
+      "sameAs": [
+        "https://github.com/rstmcsoch",
+        "https://x.com/rstmcsoch",
+        "https://www.instagram.com/rstmcsoch",
+        "https://www.youtube.com/@rstmcsoch",
+        "https://www.linkedin.com/in/rstmcsoch"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://rstmc.vercel.app/#organization",
+      "name": "DYPOL LABS",
+      "alternateName": [
+        "DYPOL LABS",
+        "dypol labs",
+        "DYPOL"
+      ],
+      "url": "https://rstmc.vercel.app/#labs",
+      "description": "DYPOL LABS is a product studio founded by Rustam Chaturvedi, building Stracker and DYPOLBLOG.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://rstmc.vercel.app/assets/icon-dypol.webp",
+        "width": 512,
+        "height": 512
+      },
+      "founder": {
+        "@id": "https://rstmc.vercel.app/#person"
+      },
+      "foundingDate": "2024",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Pune",
+        "addressRegion": "Maharashtra",
+        "addressCountry": "IN"
+      },
+      "brand": [
+        {
+          "@type": "Brand",
+          "name": "Stracker"
+        },
+        {
+          "@type": "Brand",
+          "name": "DYPOLBLOG"
+        }
+      ]
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://rstmc.vercel.app/#profilepage",
+      "url": "https://rstmc.vercel.app/",
+      "name": "RSTMC — Rustam Chaturvedi (@rstmcsoch)",
+      "isPartOf": {
+        "@id": "https://rstmc.vercel.app/#website"
+      },
+      "mainEntity": {
+        "@id": "https://rstmc.vercel.app/#person"
+      },
+      "about": {
+        "@id": "https://rstmc.vercel.app/#person"
+      },
+      "inLanguage": "en-IN"
+    }
+  ]
+}
+  </script>
+
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -53,7 +253,7 @@
          clicking the logo appeared to go to /#top rather than a clean
          home. "/" is a real navigation to the site root — no hash. -->
     <a class="nav-logo" href="/" aria-label="Rustam Chaturvedi — home">
-      <img class="logo-icon" src="./assets/icon-rstmc.webp" alt="" width="38" height="38" fetchpriority="high">
+      <img class="logo-icon" src="./assets/icon-rstmc.webp" alt="RSTMC logo mark" width="38" height="38" fetchpriority="high">
       <span class="logo-text">RSTMC</span>
     </a>
     <nav class="nav-links" aria-label="Main navigation">
@@ -146,6 +346,14 @@
         <div class="about-copy reveal">
           <p class="body-lede">I'm <strong>Rustam Chaturvedi</strong> — an enthusiast from Pune, Maharashtra, building my skills step by step, learning by experimenting, and turning ideas into real products.</p>
           <p>As the <strong>Founder &amp; CEO of DYPOL LABS</strong>, I design and ship tools that solve everyday problems — from a study companion for exam aspirants to a tech blog that tracks the AI era. My curiosity lives at the intersection of the web, applications, AI agents and automation.</p>
+          <!-- The brand paragraph. Everything here is a spelling of the
+               same person that people actually type into a search box, and
+               search engines only match what is on the page - a name that
+               appears solely inside a gradient <span> wordmark still counts
+               as text, but it reads as decoration. This puts RSTMC,
+               rstmcsoch and "Rustam Chaturvedi" in an ordinary sentence
+               once, which is also what the Person JSON-LD above claims. -->
+          <p class="body-brand">I go by <strong>RSTMC</strong> — short for my name and the mark in the header — and <strong>@rstmcsoch</strong> everywhere else, so <strong>rstmc</strong> or <strong>rstmcsoch</strong> will find me. <strong>DYPOL LABS</strong> is the studio behind what I build.</p>
           <blockquote class="quote">“ Stay curious. Build consistently. Improve a little every day. ”</blockquote>
           <div class="about-tags">
             <span>Based in India</span><span>Building in public</span><span>Always learning</span>
@@ -178,7 +386,7 @@
       <div class="labs-card reveal">
         <div class="labs-glow" aria-hidden="true"></div>
         <div class="labs-logo">
-          <img class="logo-icon logo-icon-xl" src="./assets/icon-dypol.webp" alt="" width="76" height="76" loading="lazy">
+          <img class="logo-icon logo-icon-xl" src="./assets/icon-dypol.webp" alt="DYPOL LABS logo" width="76" height="76" loading="lazy">
           <span class="labs-logo-text">DYPOL LABS</span>
         </div>
         <p class="labs-role"><span class="status-dot"></span> Founder &amp; CEO — Rustam Chaturvedi</p>
@@ -205,7 +413,7 @@
         <!-- Stracker -->
         <article class="product-card product-stracker reveal">
           <div class="product-top">
-            <img class="product-icon" src="./assets/icon-stracker.webp" alt="" width="58" height="58" loading="lazy">
+            <img class="product-icon" src="./assets/icon-stracker.webp" alt="Stracker app icon" width="58" height="58" loading="lazy">
             <span class="product-badge">Study tool</span>
           </div>
           <h3>Stracker</h3>
@@ -225,7 +433,7 @@
         <!-- DYPOLBLOG -->
         <article class="product-card product-blog reveal">
           <div class="product-top">
-            <img class="product-icon" src="./assets/icon-blog.webp" alt="" width="58" height="58" loading="lazy">
+            <img class="product-icon" src="./assets/icon-blog.webp" alt="DYPOLBLOG logo" width="58" height="58" loading="lazy">
             <span class="product-badge">Tech blog</span>
           </div>
           <h3>DYPOLBLOG</h3>
