@@ -187,9 +187,16 @@ strong { font-weight: 600; }
   position: fixed; inset: 0; z-index: 100;
   background: var(--bg);
   display: grid; place-items: center;
-  transition: transform .9s var(--ease-out), visibility .9s;
+  /* opacity+clip only: both are cheap and ease out without a seam */
+  transition: opacity .5s var(--ease-out), clip-path .6s var(--ease-out), visibility .6s;
+  clip-path: inset(0 0 0 0);
 }
-.preloader.done { transform: translateY(-101%); visibility: hidden; }
+.preloader.done {
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  pointer-events: none;
+}
 .preloader-inner { text-align: center; padding: 24px; }
 .preloader-logo {
   display: inline-flex; align-items: center; gap: 14px;
@@ -204,7 +211,7 @@ strong { font-weight: 600; }
 .preloader-bar span {
   display: block; height: 100%; width: 0%;
   background: var(--grad); border-radius: 99px;
-  transition: width .3s ease;
+  transition: width .18s linear;
 }
 .preloader-text {
   font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em;
@@ -423,16 +430,34 @@ main { position: relative; z-index: 1; }
 .btn-ghost:hover { transform: translateY(-3px); background: var(--surface-2); border-color: var(--accent-text); }
 
 /* reveal on scroll */
-.reveal {
+/* ── Reveals ────────────────────────────────────────────────
+   One-way by design: an element reveals once and then stays put
+   forever, no matter how far you scroll back up.
+
+   The hidden state is applied by JS only to elements that are still
+   below the fold at load time (see initReveals). Anything already on
+   screen — or above it, on a mid-page reload — is never hidden, so
+   nothing "loads in" after the fact.
+
+   CSS scroll timelines were considered here and rejected on purpose:
+   view() timelines are scrubbed, so scrolling up runs them backwards
+   and elements visibly fade back out. That is the exact behaviour
+   this section is meant to avoid. IntersectionObserver + unobserve
+   is the right primitive for a one-shot reveal. */
+.reveal { opacity: 1; translate: none; }
+
+.js-reveal {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
-  transition: opacity .42s var(--ease-out), transform .42s var(--ease-out);
+  translate: 0 22px;
+  transition: opacity .45s var(--ease-out), translate .45s var(--ease-out);
   transition-delay: var(--d, 0s);
-  will-change: opacity, transform;
 }
-.reveal.in { opacity: 1; transform: translate3d(0, 0, 0); }
-/* once revealed, stop promoting the layer (keeps scrolling cheap) */
-.reveal.in { will-change: auto; }
+.js-reveal.in {
+  opacity: 1;
+  translate: 0 0;
+  /* released once shown so the layer is not kept alive */
+  transition-delay: 0s;
+}
 
 /* ── Hero ───────────────────────────────────────────────── */
 .hero {
@@ -762,16 +787,54 @@ main { position: relative; z-index: 1; }
   padding: 24px 26px;
   transition: transform .4s var(--ease-spring), border-color .4s, box-shadow .4s;
 }
-.social-card:hover { transform: translateY(-6px) scale(1.02); border-color: rgba(255, 122, 24, .5); box-shadow: var(--shadow); }
+.social-card:not(.is-static):hover { transform: translateY(-6px) scale(1.02); border-color: rgba(255, 122, 24, .5); box-shadow: var(--shadow); }
 .social-icon {
   flex: none; width: 52px; height: 52px; border-radius: 50%;
   display: grid; place-items: center;
   background: var(--surface-2); border: 1px solid var(--line);
   transition: background .35s, border-color .35s;
 }
-.social-card:hover .social-icon { background: var(--grad); border-color: transparent; }
 .social-icon svg { width: 22px; height: 22px; fill: var(--text); transition: fill .3s; }
-.social-card:hover .social-icon svg { fill: #fff; }
+
+/* On hover each icon keeps its own identity — real brand colour, no
+   generic gradient wash that made every network look the same. */
+.social-card:not(.is-static):hover .social-icon { border-color: transparent; }
+.social-card:not(.is-static):hover .social-icon svg { fill: #fff; }
+.social-github:hover .social-icon    { background: #24292f; }
+.social-x:hover .social-icon         { background: #0f1419; }
+.social-instagram:hover .social-icon { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.social-youtube:hover .social-icon   { background: #ff0000; }
+.social-linkedin:hover .social-icon  { background: #0a66c2; }
+.social-whatsapp:hover .social-icon  { background: #25d366; }
+
+/* WhatsApp exposes a username only — nothing to open, so the card is
+   deliberately inert: no pointer, no lift, no hover state. */
+.social-card.is-static {
+  cursor: default;
+  user-select: text;
+}
+.social-card.is-static:hover {
+  transform: none;
+  border-color: var(--line);
+  box-shadow: none;
+}
+.social-card.is-static:hover .social-icon {
+  background: var(--surface-2);
+  border-color: var(--line);
+}
+.social-card.is-static:hover .social-icon svg { fill: var(--text); }
+.social-note {
+  display: block;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--text-faint); margin-top: 2px;
+}
+.hero-social-static {
+  width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--surface); border: 1px solid var(--line);
+  opacity: .55; cursor: default;
+}
+.hero-social-static svg { width: 19px; height: 19px; fill: var(--text); }
 .social-name { display: block; font-family: var(--font-display); font-weight: 600; font-size: 17px; }
 .social-handle { display: block; font-family: var(--font-mono); font-size: 12.5px; color: var(--text-faint); }
 
