@@ -794,10 +794,36 @@ main { position: relative; z-index: 2; }
   text-align: center;
   box-shadow: var(--shadow);
 }
+/* This was the source of the "dual colour patch": a rectangle of lighter
+   colour with a hard vertical edge running down the right-hand side of the
+   page, visible in both themes.
+
+   It used to be:
+     inset: -40% -20% auto -20%;   <- 20% wider than the card EACH side
+     filter: blur(30px);           <- bleeding a further ~45px per side
+     on a child of .labs-card, which has overflow: hidden AND
+     backdrop-filter: blur(14px).
+
+   That parent has to be promoted to its own composited layer, and a child
+   carrying filter: blur() is composited too. The blur was rasterised into
+   the child layer and then composited without the ancestor's clip being
+   reapplied, so the glow escaped the card and painted a rectangle of
+   lightened backdrop 260px past its right edge. Measured: the glow reaches
+   x=1764; the hard edge in the screenshot is at x=1765.
+
+   Rather than fight the compositor, the softness is baked into the
+   gradient stops. No filter means no separate layer, nothing to escape the
+   clip, and it is cheaper. The falloffs below reproduce what blur(30px)
+   was doing to the original three-stop ramp. */
 .labs-glow {
   position: absolute; inset: -40% -20% auto -20%; height: 80%;
-  background: radial-gradient(ellipse at center, rgba(255, 122, 24, .22), rgba(139, 92, 246, .14) 55%, transparent 75%);
-  filter: blur(30px); pointer-events: none;
+  background: radial-gradient(ellipse at center,
+    rgba(255, 122, 24, .22) 0%,
+    rgba(255, 122, 24, .15) 12%,
+    rgba(139, 92, 246, .14) 55%,
+    rgba(139, 92, 246, .05) 68%,
+    rgba(139, 92, 246, 0) 78%);
+  pointer-events: none;
 }
 .labs-logo {
   display: flex; align-items: center; justify-content: center;
@@ -843,17 +869,31 @@ main { position: relative; z-index: 2; }
   background: var(--grad);
 }
 .product-card:hover { transform: translateY(-8px); border-color: rgba(255, 122, 24, .45); box-shadow: var(--shadow); }
+/* No filter: blur() here on purpose. This sits inside a parent that has
+   both `overflow: hidden` and `backdrop-filter`, so the parent is
+   composited and this pseudo-element was composited separately - the
+   blur then painted OUTSIDE the parent's clip, throwing a soft rectangle
+   of lightened backdrop past the card edge. The falloff is baked into the
+   gradient stops instead: same softness, no escaped layer. */
 .product-stracker::after {
   content: ""; position: absolute; width: 320px; height: 320px; border-radius: 50%;
   right: -120px; top: -120px;
-  background: radial-gradient(circle, rgba(255, 176, 32, .28), transparent 70%);
-  filter: blur(20px); pointer-events: none;
+  background: radial-gradient(circle,
+    rgba(255, 176, 32, .28) 0%,
+    rgba(255, 176, 32, .16) 32%,
+    rgba(255, 176, 32, .05) 55%,
+    rgba(255, 176, 32, 0) 72%);
+  pointer-events: none;
 }
 .product-blog::after {
   content: ""; position: absolute; width: 320px; height: 320px; border-radius: 50%;
   right: -120px; top: -120px;
-  background: radial-gradient(circle, rgba(139, 92, 246, .30), transparent 70%);
-  filter: blur(20px); pointer-events: none;
+  background: radial-gradient(circle,
+    rgba(139, 92, 246, .30) 0%,
+    rgba(139, 92, 246, .17) 32%,
+    rgba(139, 92, 246, .05) 55%,
+    rgba(139, 92, 246, 0) 72%);
+  pointer-events: none;
 }
 .product-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; position: relative; z-index: 1; }
 .product-icon {
@@ -989,10 +1029,20 @@ main { position: relative; z-index: 2; }
   padding: clamp(44px, 6vw, 72px) clamp(24px, 4vw, 56px);
   position: relative; overflow: hidden;
 }
+/* No filter: blur() here on purpose. This sits inside a parent that has
+   both `overflow: hidden` and `backdrop-filter`, so the parent is
+   composited and this pseudo-element was composited separately - the
+   blur then painted OUTSIDE the parent's clip, throwing a soft rectangle
+   of lightened backdrop past the card edge. The falloff is baked into the
+   gradient stops instead: same softness, no escaped layer. */
 .footer-inner::before {
   content: ""; position: absolute; inset: auto -20% -60% -20%; height: 70%;
-  background: radial-gradient(ellipse at center, rgba(59, 130, 246, .16), rgba(139, 92, 246, .12) 55%, transparent 75%);
-  filter: blur(24px); pointer-events: none;
+  background: radial-gradient(ellipse at center,
+    rgba(59, 130, 246, .16) 0%,
+    rgba(139, 92, 246, .12) 55%,
+    rgba(139, 92, 246, .04) 68%,
+    rgba(139, 92, 246, 0) 78%);
+  pointer-events: none;
 }
 .footer-logo {
   display: inline-flex; align-items: center; gap: 12px;
