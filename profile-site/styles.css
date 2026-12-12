@@ -111,16 +111,42 @@
 /* ── Base ───────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+/* Clip horizontal overflow at the root, not on <body>. Doing it here
+   leaves <body> unclipped, which is what the fixed atmosphere layers
+   need in order to cover the whole scroll length. `clip` (rather than
+   `hidden`) does not create a scroll container either. */
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  /* The base colour lives here, on the root, so it becomes the canvas
+     background. Previously it was on <body>, which is only propagated to
+     the canvas while body is NOT a scroll container - and body used to be
+     one. That painted the base through two different code paths depending
+     on the element, which is what produced a hard seam partway down the
+     page. One surface, declared once. */
+  background: var(--bg);
+  transition: background .8s var(--ease-out);
+}
 
 body {
   margin: 0;
   font-family: var(--font-body);
-  background: var(--bg);
+  /* no background: <html> owns it, see above */
   color: var(--text);
   line-height: 1.65;
-  overflow-x: hidden;
-  transition: background .8s var(--ease-out), color .8s var(--ease-out);
+  /* NOTE: no `overflow-x: hidden` here. Per spec, overflow-x: hidden with
+     overflow-y: visible computes overflow-y to `auto`, which makes <body>
+     a scroll container. That turned the fixed .aurora and .grain layers
+     into clipped, scroll-bound children: they painted normally through
+     the hero, then cut off partway down the page and left a bare --bg
+     band with no aurora and no grain over it. That band is the "dual
+     colour patch" - two different background treatments meeting in a
+     hard horizontal seam at the clip edge.
+
+     Horizontal overflow is contained on <html> instead, which keeps the
+     viewport as the containing block so fixed layers stay fixed and
+     uninterrupted all the way down. */
+  transition: color .8s var(--ease-out);
 }
 
 ::selection { background: var(--orange); color: #fff; }
@@ -215,7 +241,11 @@ strong { font-weight: 600; }
    this layer animates, so it is rasterised once and reused. */
 
 .aurora {
-  position: fixed; inset: 0; z-index: -2;
+  /* z-index: 0, not -2. Negative indices drop the layer below <main> AND
+     make its paint order depend on which stacking context it joins, which
+     is exactly the ambiguity that caused the seam. Positive and explicit:
+       html base (canvas)  <  .aurora (0)  <  .grain (1)  <  main (2) */
+  position: fixed; inset: 0; z-index: 0;
   pointer-events: none;
   /* warm top-left, violet right, blue bottom, amber highlight */
   background:
@@ -260,7 +290,7 @@ strong { font-weight: 600; }
    compositor to blend it against every scrolling thing below it. Now it
    is a cheap overlay with no blend mode and no animation. */
 .grain {
-  position: fixed; inset: 0; z-index: 0;
+  position: fixed; inset: 0; z-index: 1;
   pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
@@ -484,7 +514,7 @@ body.ready .nav { transform: translateY(0); }
 [data-theme="light"] .nav-cta { box-shadow: 0 8px 22px -12px rgba(40, 24, 8, .8); }
 
 /* ── Shared ─────────────────────────────────────────────── */
-main { position: relative; z-index: 1; }
+main { position: relative; z-index: 2; }
 .section {
   max-width: 1180px; margin: 0 auto;
   padding: clamp(90px, 12vh, 150px) clamp(20px, 4vw, 48px);
